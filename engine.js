@@ -30,6 +30,19 @@
   function answerHeading(from, to) {
     return normalize(Math.round(bearing(from, to)));
   }
+  function placeTargets(heading, distance, randomPosition = false, rng = Math.random) {
+    const center = {x: 450, y: 380};
+    if (!randomPosition) return {aircraft: center, waypoint: point(heading, distance, center)};
+    // Keep both symbols inside the rose, with a clear offset from its center.
+    for (let attempt = 0; attempt < 48; attempt++) {
+      const aircraft = point(rng() * 360, 70 + rng() * 90, center);
+      const waypoint = point(heading, distance, aircraft);
+      if (Math.hypot(waypoint.x - center.x, waypoint.y - center.y) <= 270) return {aircraft, waypoint};
+    }
+    // Bounded fallback also preserves the requested heading and distance.
+    const aircraft = point(heading + 180, 100, center);
+    return {aircraft, waypoint: point(heading, distance, aircraft)};
+  }
   function assess(answer, target, tolerance) {
     if (answer === null) return {answer: null, target, delta: null, error: null, hit: false};
     const delta = difference(answer, target);
@@ -46,7 +59,7 @@
       meanTime: answered.length ? answered.reduce((sum, record) => sum + record.seconds, 0) / answered.length : null
     };
   }
-  const api = {normalize, format, difference, parse, pickHeading, point, bearing, move, answerHeading, assess, summarize};
+  const api = {normalize, format, difference, parse, pickHeading, point, bearing, move, answerHeading, placeTargets, assess, summarize};
   root.HeadingMath = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -6,7 +6,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const COLORS = {green: '#b5db8b', cyan: '#95d8e0', red: '#fb8f91', muted: '#9bb0bd'};
   const CENTER = {x: 450, y: 380};
-  const DEFAULT = {rose: 90, showDegrees: false, moving: false, step: 15, tolerance: 5, mode: 'practice', duration: 120};
+  const DEFAULT = {rose: 90, showDegrees: false, moving: false, randomPosition: false, step: 15, tolerance: 5, mode: 'practice', duration: 120};
   const RADAR_INTERVAL = 2.5;
   const UNITS_PER_NM = 25;
   const STORAGE_SETTINGS = 'heading-lab.settings.v1';
@@ -34,6 +34,7 @@
       rose: [0, 30, 90].includes(source.rose) ? source.rose : DEFAULT.rose,
       showDegrees: typeof source.showDegrees === 'boolean' ? source.showDegrees : fallbackShowDegrees,
       moving: source.moving === true,
+      randomPosition: source.randomPosition === true,
       step: [5, 15, 30].includes(source.step) ? source.step : DEFAULT.step,
       tolerance: Number.isInteger(source.tolerance) && source.tolerance >= 0 && source.tolerance <= 15 ? source.tolerance : DEFAULT.tolerance,
       mode: source.mode === 'timed' ? 'timed' : 'practice',
@@ -91,7 +92,8 @@
   }
   function renderRose() {
     const parent = $('rose');
-    parent.setAttribute('transform', `translate(${aircraftPosition.x - CENTER.x} ${aircraftPosition.y - CENTER.y})`);
+    const origin = currentConfig().randomPosition ? CENTER : aircraftPosition;
+    parent.setAttribute('transform', `translate(${origin.x - CENTER.x} ${origin.y - CENTER.y})`);
     parent.replaceChildren();
     const step = currentConfig().rose;
     if (!step) return;
@@ -165,14 +167,15 @@
   function renderRadar() {
     renderRose(); renderSolution(); renderWaypoint(); renderAircraft();
     const cfg = currentConfig();
-    $('range-rings').setAttribute('transform', `translate(${aircraftPosition.x - CENTER.x} ${aircraftPosition.y - CENTER.y})`);
+    const origin = cfg.randomPosition ? CENTER : aircraftPosition;
+    $('range-rings').setAttribute('transform', `translate(${origin.x - CENTER.x} ${origin.y - CENTER.y})`);
     $('motion-indicator').hidden = !cfg.moving;
     // Only expand the viewport when needed, keeping the whole moving rose visible.
     const extent = cfg.rose ? 355 : 270;
-    const left = Math.min(0, aircraftPosition.x - extent, waypointPosition.x - 100);
-    const top = Math.min(0, aircraftPosition.y - extent, waypointPosition.y - 40);
-    const right = Math.max(900, aircraftPosition.x + extent, waypointPosition.x + 100);
-    const bottom = Math.max(760, aircraftPosition.y + extent, waypointPosition.y + 40);
+    const left = Math.min(0, origin.x - extent, aircraftPosition.x - 210, waypointPosition.x - 100);
+    const top = Math.min(0, origin.y - extent, aircraftPosition.y - 110, waypointPosition.y - 40);
+    const right = Math.max(900, origin.x + extent, aircraftPosition.x + 210, waypointPosition.x + 100);
+    const bottom = Math.max(760, origin.y + extent, aircraftPosition.y + 130, waypointPosition.y + 40);
     $('radar').setAttribute('viewBox', `${left} ${top} ${right - left} ${bottom - top}`);
     $('config-rose').textContent = cfg.rose ? `RŮŽICE ${cfg.rose}°` : 'BEZ RŮŽICE';
     $('config-step').textContent = `CÍLE PO ${cfg.step}°`;
@@ -186,6 +189,7 @@
     });
     $('rose-numbers').checked = settings.showDegrees;
     $('moving-aircraft').checked = settings.moving;
+    $('random-position').checked = settings.randomPosition;
     $('tolerance').value = settings.tolerance;
     $('tolerance-output').textContent = `±${settings.tolerance}°`;
     $('duration').value = settings.duration;
@@ -257,8 +261,9 @@
       const crossingAngles = [45, 60, 75, 90, 105, 120, 135, -45, -60, -75, -90, -105, -120, -135];
       aircraft.heading = M.normalize(target + crossingAngles[Math.floor(Math.random() * crossingAngles.length)]);
     }
-    aircraftPosition = {...CENTER};
-    waypointPosition = M.point(target, radius);
+    const positions = M.placeTargets(target, radius, activeConfig.randomPosition);
+    aircraftPosition = positions.aircraft;
+    waypointPosition = positions.waypoint;
     trackHistory = [];
     radarElapsed = 0;
     questionSeconds = 0;
@@ -368,7 +373,7 @@
     showSession(completed);
   }
   function configDescription(cfg) {
-    return `${cfg.rose ? 'Růžice ' + cfg.rose + '° ' + (cfg.showDegrees ? 's čísly' : 'bez čísel') : 'Bez růžice'} · ${cfg.moving ? 'počáteční cíle' : 'cíle'} po ${cfg.step}° · tolerance ±${cfg.tolerance}° · ${cfg.mode === 'timed' ? 'test ' + cfg.duration + ' s' : 'volný trénink'}${cfg.moving ? ' · pohyb 2,5 s' : ''}`;
+    return `${cfg.rose ? 'Růžice ' + cfg.rose + '° ' + (cfg.showDegrees ? 's čísly' : 'bez čísel') : 'Bez růžice'} · ${cfg.moving ? 'počáteční cíle' : 'cíle'} po ${cfg.step}° · tolerance ±${cfg.tolerance}° · ${cfg.mode === 'timed' ? 'test ' + cfg.duration + ' s' : 'volný trénink'}${cfg.moving ? ' · pohyb 2,5 s' : ''}${cfg.randomPosition ? ' · náhodná poloha' : ''}`;
   }
   function showSession(session) {
     const summary = M.summarize(session.records);
@@ -399,8 +404,9 @@
     writeStorage(STORAGE_SETTINGS, settings);
     // Keep the ready-state example on the selected target grid as well.
     target = M.normalize(Math.round(target / settings.step) * settings.step);
-    aircraftPosition = {...CENTER};
-    waypointPosition = M.point(target, radius);
+    const positions = M.placeTargets(target, radius, settings.randomPosition);
+    aircraftPosition = positions.aircraft;
+    waypointPosition = positions.waypoint;
     trackHistory = [];
     radarElapsed = 0;
     renderSettings(); renderRadar();
@@ -411,6 +417,7 @@
   }));
   $('rose-numbers').addEventListener('change', event => updateSettings('showDegrees', event.target.checked));
   $('moving-aircraft').addEventListener('change', event => updateSettings('moving', event.target.checked));
+  $('random-position').addEventListener('change', event => updateSettings('randomPosition', event.target.checked));
   $('tolerance').addEventListener('input', event => updateSettings('tolerance', Number(event.target.value)));
   $('duration').addEventListener('change', event => updateSettings('duration', Number(event.target.value)));
   $('heading-input').addEventListener('input', event => {
@@ -465,6 +472,11 @@
     if (document.hidden && phase === 'aim' && !paused) setPaused(true);
   });
   function updateUtc() { $('utc').textContent = new Date().toISOString().slice(11, 19); }
+  if (settings.randomPosition) {
+    const positions = M.placeTargets(target, radius, true);
+    aircraftPosition = positions.aircraft;
+    waypointPosition = positions.waypoint;
+  }
   renderSettings(); renderRadar(); renderStats(); renderControls(); updateUtc();
   setInterval(tick, 100);
   setInterval(updateUtc, 1000);

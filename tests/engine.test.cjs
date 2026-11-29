@@ -80,3 +80,34 @@ test('Dynamic answers round to whole degrees and normalize rounding through nort
   const batched = M.move(start, 225, 280, 5);
   assert.ok(Math.hypot(stepped.x - batched.x, stepped.y - batched.y) < 1e-9);
 });
+
+test('With random positioning off, the original centered scenario is unchanged', () => {
+  const scenario = M.placeTargets(225, 240, false, () => { throw new Error('No extra randomness in original mode'); });
+  assert.deepEqual(scenario.aircraft, {x: 450, y: 380});
+  assert.deepEqual(scenario.waypoint, M.point(225, 240));
+});
+test('Offset scenarios keep the selected heading and distance, with both symbols in view', () => {
+  let seed = 437;
+  const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  for (const random of [rng, () => 0, () => .5, () => .999999]) {
+    for (let heading = 0; heading < 360; heading += 5) {
+      for (const distance of [211, 254]) {
+        const {aircraft, waypoint} = M.placeTargets(heading, distance, true, random);
+        const offset = Math.hypot(aircraft.x - 450, aircraft.y - 380);
+        assert.ok(offset >= 70 - 1e-9 && offset <= 160 + 1e-9);
+        assert.ok(Math.hypot(waypoint.x - 450, waypoint.y - 380) <= 270 + 1e-9);
+        assert.ok(Math.abs(Math.hypot(waypoint.x - aircraft.x, waypoint.y - aircraft.y) - distance) < 1e-8);
+        assert.ok(Math.abs(M.difference(M.bearing(aircraft, waypoint), heading)) < 1e-8);
+      }
+    }
+  }
+});
+test('Moving from an offset start grades the aircraft-to-waypoint heading', () => {
+  const {aircraft, waypoint} = M.placeTargets(90, 225, true, () => 0);
+  assert.deepEqual(aircraft, {x: 450, y: 310});
+  assert.deepEqual(waypoint, {x: 675, y: 310});
+  const moved = M.move(aircraft, 180, 240, 60);
+  assert.equal(M.answerHeading(moved, waypoint), 66);
+  assert.equal(M.assess(66, M.answerHeading(moved, waypoint), 0).hit, true);
+  assert.equal(M.assess(90, M.answerHeading(moved, waypoint), 0).hit, false);
+});

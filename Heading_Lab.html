@@ -91,6 +91,7 @@
           <legend class="sr-only">Nastavení pro další cvičení</legend>
           <div class="setting"><div class="setting-label">Růžice <span>Vizuální nápověda</span></div><div class="segments" role="group" aria-label="Obtížnost růžice"><button data-setting="rose" data-value="30" aria-pressed="false">Easy<small>po 30°</small></button><button data-setting="rose" data-value="90" aria-pressed="true">Medium<small>po 90°</small></button><button data-setting="rose" data-value="0" aria-pressed="false">Hard<small>bez růžice</small></button></div><label class="rose-numbers-toggle"><span>Čísla stupňů</span><span class="switch-control"><input id="rose-numbers" type="checkbox" aria-label="Zobrazit čísla stupňů"><span class="switch-track" aria-hidden="true"></span></span></label></div>
           <div class="setting motion-setting"><label class="rose-numbers-toggle"><span>Pohyb letadla</span><span class="switch-control"><input id="moving-aircraft" type="checkbox" aria-label="Pohyb letadla"><span class="switch-track" aria-hidden="true"></span></span></label><p class="motion-note">Radarový krok po 2,5 s podle GS.</p><p class="motion-note">Při pohybu platí krok cílů pro začátek; aktuální heading se zaokrouhluje na 1°.</p></div>
+          <div class="setting motion-setting"><label class="rose-numbers-toggle"><span>Náhodná poloha letadla</span><span class="switch-control"><input id="random-position" type="checkbox" aria-label="Náhodná poloha letadla"><span class="switch-track" aria-hidden="true"></span></span></label><p class="motion-note">Letadlo začíná mimo střed, růžice zůstává na místě.</p></div>
           <div class="setting"><div class="setting-label">Krok cílů <span>Nezávislý na růžici</span></div><div class="segments" role="group" aria-label="Jemnost cílů"><button data-setting="step" data-value="30" aria-pressed="false">Easy<small>30°</small></button><button data-setting="step" data-value="15" aria-pressed="true">Medium<small>15°</small></button><button data-setting="step" data-value="5" aria-pressed="false">Hard<small>5°</small></button></div></div>
           <div class="setting tolerance-setting"><label class="setting-label" for="tolerance">Tolerance zásahu <output id="tolerance-output" for="tolerance">±5°</output></label><input id="tolerance" type="range" min="0" max="15" step="1" value="5"><div class="range-labels"><span>Přesně · 0°</span><span>±15°</span></div></div>
           <div class="setting"><div class="setting-label">Režim <span>Rozbor vždy bez limitu</span></div><div class="segments mode-segments" role="group" aria-label="Herní režim"><button data-setting="mode" data-value="practice" aria-pressed="true">Volný trénink</button><button data-setting="mode" data-value="timed" aria-pressed="false">Test na čas</button></div><div id="duration-setting" hidden><label for="duration">Čas na odpovídání</label><select id="duration"><option value="60">60 sekund</option><option value="120" selected>120 sekund</option><option value="180">180 sekund</option></select></div></div>
@@ -99,9 +100,9 @@
       </section>
     </aside>
   </main>
-  <footer class="app-footer"><span>HEADING LAB <b>1.3</b></span><span>Odhadni. Zadej. Zkontroluj.</span><span>OSOBNÍ TRÉNINK</span></footer>
+  <footer class="app-footer"><span>HEADING LAB <b>1.4</b></span><span>Odhadni. Zadej. Zkontroluj.</span><span>OSOBNÍ TRÉNINK</span></footer>
 
-  <dialog id="help-dialog" class="modal"><div class="modal-heading"><span class="panel-eyebrow">BRIEFING</span><button class="icon-button close-dialog" aria-label="Zavřít nápovědu">×</button></div><h2>Odhad headingu.<br>V radarovém prostředí.</h2><p>Na začátku je letadlo uprostřed, sever je nahoře. Tvým úkolem je určit heading od letadla k zelenému waypointu. Počítáme s bezvětřím: heading se shoduje se směrem k bodu.</p><ol><li>Nastav si zvlášť <b>růžici</b>, <b>krok cílů</b> a <b>toleranci</b>.</li><li>Zadej kurz <b>000–360°</b> a stiskni <b>Enter</b>. Sever můžeš zadat jako 000 i 360.</li><li>Porovnej zelenou spojnici s červeným směrem své odpovědi. Dalším Enterem pokračuj.</li></ol><p>Volba <b>Pohyb letadla</b> zapne radarové kroky po 2,5 s podle GS v labelu. Waypoint zůstává na místě, růžice sleduje letadlo. Krok cílů určuje výchozí směr; aktuální heading se při pohybu zaokrouhluje na celé stupně. Hodnotí se poloha z posledního zobrazeného radarového kroku při odeslání odpovědi. Pohyb se při pauze i rozboru zastaví.</p><p>V testu na čas ubíhá limit jen při odpovídání. Během rozboru, pauzy a po přepnutí do jiné karty se zastaví. Nezodpovězený cíl při vypršení času je chyba.</p><div class="help-colors"><span class="cyan">□ letadlo a jeho aktuální vektor</span><span class="green">△ cílový waypoint</span></div><p class="muted small-copy">Waypointy a letová data jsou cvičné. Vektor letadla znázorňuje jeho současný směr; hledáš nový heading k waypointu.</p></dialog>
+  <dialog id="help-dialog" class="modal"><div class="modal-heading"><span class="panel-eyebrow">BRIEFING</span><button class="icon-button close-dialog" aria-label="Zavřít nápovědu">×</button></div><h2>Odhad headingu.<br>V radarovém prostředí.</h2><p>Sever je nahoře. Ve výchozím režimu začíná letadlo uprostřed. Tvým úkolem je určit heading od letadla k zelenému waypointu. Počítáme s bezvětřím: heading se shoduje se směrem k bodu.</p><ol><li>Nastav si zvlášť <b>růžici</b>, <b>krok cílů</b> a <b>toleranci</b>.</li><li>Zadej kurz <b>000–360°</b> a stiskni <b>Enter</b>. Sever můžeš zadat jako 000 i 360.</li><li>Porovnej zelenou spojnici s červeným směrem své odpovědi. Dalším Enterem pokračuj.</li></ol><p>Volba <b>Náhodná poloha letadla</b> umístí letadlo pro každý nový cíl mimo střed růžice. Růžice i vzdálenostní kruhy pak zůstávají pevné. Správný heading vždy vede od letadla k waypointu. Mód je nezávislý na pohybu letadla a zachovává zvolený krok výchozích headingů.</p><p>Volba <b>Pohyb letadla</b> zapne radarové kroky po 2,5 s podle GS v labelu. Waypoint zůstává na místě. Růžice sleduje letadlo, pokud není zapnutá náhodná poloha. Krok cílů určuje výchozí směr; aktuální heading se při pohybu zaokrouhluje na celé stupně. Hodnotí se poloha z posledního zobrazeného radarového kroku při odeslání odpovědi. Pohyb se při pauze i rozboru zastaví.</p><p>V testu na čas ubíhá limit jen při odpovídání. Během rozboru, pauzy a po přepnutí do jiné karty se zastaví. Nezodpovězený cíl při vypršení času je chyba.</p><div class="help-colors"><span class="cyan">□ letadlo a jeho aktuální vektor</span><span class="green">△ cílový waypoint</span></div><p class="muted small-copy">Waypointy a letová data jsou cvičné. Vektor letadla znázorňuje jeho současný směr; hledáš nový heading k waypointu.</p></dialog>
   <dialog id="results-dialog" class="modal results-modal"><div class="modal-heading"><span class="panel-eyebrow" id="results-eyebrow">DEBRIEFING</span><button class="icon-button close-dialog" aria-label="Zavřít výsledky">×</button></div><h2 id="results-title">Hotovo pro dnešek.</h2><div id="results-content"></div></dialog>
 <script>
 /* Heading math shared by the app and its Node tests. No browser dependencies. */
@@ -136,6 +137,19 @@
   function answerHeading(from, to) {
     return normalize(Math.round(bearing(from, to)));
   }
+  function placeTargets(heading, distance, randomPosition = false, rng = Math.random) {
+    const center = {x: 450, y: 380};
+    if (!randomPosition) return {aircraft: center, waypoint: point(heading, distance, center)};
+    // Keep both symbols inside the rose, with a clear offset from its center.
+    for (let attempt = 0; attempt < 48; attempt++) {
+      const aircraft = point(rng() * 360, 70 + rng() * 90, center);
+      const waypoint = point(heading, distance, aircraft);
+      if (Math.hypot(waypoint.x - center.x, waypoint.y - center.y) <= 270) return {aircraft, waypoint};
+    }
+    // Bounded fallback also preserves the requested heading and distance.
+    const aircraft = point(heading + 180, 100, center);
+    return {aircraft, waypoint: point(heading, distance, aircraft)};
+  }
   function assess(answer, target, tolerance) {
     if (answer === null) return {answer: null, target, delta: null, error: null, hit: false};
     const delta = difference(answer, target);
@@ -152,7 +166,7 @@
       meanTime: answered.length ? answered.reduce((sum, record) => sum + record.seconds, 0) / answered.length : null
     };
   }
-  const api = {normalize, format, difference, parse, pickHeading, point, bearing, move, answerHeading, assess, summarize};
+  const api = {normalize, format, difference, parse, pickHeading, point, bearing, move, answerHeading, placeTargets, assess, summarize};
   root.HeadingMath = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -167,7 +181,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const COLORS = {green: '#b5db8b', cyan: '#95d8e0', red: '#fb8f91', muted: '#9bb0bd'};
   const CENTER = {x: 450, y: 380};
-  const DEFAULT = {rose: 90, showDegrees: false, moving: false, step: 15, tolerance: 5, mode: 'practice', duration: 120};
+  const DEFAULT = {rose: 90, showDegrees: false, moving: false, randomPosition: false, step: 15, tolerance: 5, mode: 'practice', duration: 120};
   const RADAR_INTERVAL = 2.5;
   const UNITS_PER_NM = 25;
   const STORAGE_SETTINGS = 'heading-lab.settings.v1';
@@ -195,6 +209,7 @@
       rose: [0, 30, 90].includes(source.rose) ? source.rose : DEFAULT.rose,
       showDegrees: typeof source.showDegrees === 'boolean' ? source.showDegrees : fallbackShowDegrees,
       moving: source.moving === true,
+      randomPosition: source.randomPosition === true,
       step: [5, 15, 30].includes(source.step) ? source.step : DEFAULT.step,
       tolerance: Number.isInteger(source.tolerance) && source.tolerance >= 0 && source.tolerance <= 15 ? source.tolerance : DEFAULT.tolerance,
       mode: source.mode === 'timed' ? 'timed' : 'practice',
@@ -252,7 +267,8 @@
   }
   function renderRose() {
     const parent = $('rose');
-    parent.setAttribute('transform', `translate(${aircraftPosition.x - CENTER.x} ${aircraftPosition.y - CENTER.y})`);
+    const origin = currentConfig().randomPosition ? CENTER : aircraftPosition;
+    parent.setAttribute('transform', `translate(${origin.x - CENTER.x} ${origin.y - CENTER.y})`);
     parent.replaceChildren();
     const step = currentConfig().rose;
     if (!step) return;
@@ -326,14 +342,15 @@
   function renderRadar() {
     renderRose(); renderSolution(); renderWaypoint(); renderAircraft();
     const cfg = currentConfig();
-    $('range-rings').setAttribute('transform', `translate(${aircraftPosition.x - CENTER.x} ${aircraftPosition.y - CENTER.y})`);
+    const origin = cfg.randomPosition ? CENTER : aircraftPosition;
+    $('range-rings').setAttribute('transform', `translate(${origin.x - CENTER.x} ${origin.y - CENTER.y})`);
     $('motion-indicator').hidden = !cfg.moving;
     // Only expand the viewport when needed, keeping the whole moving rose visible.
     const extent = cfg.rose ? 355 : 270;
-    const left = Math.min(0, aircraftPosition.x - extent, waypointPosition.x - 100);
-    const top = Math.min(0, aircraftPosition.y - extent, waypointPosition.y - 40);
-    const right = Math.max(900, aircraftPosition.x + extent, waypointPosition.x + 100);
-    const bottom = Math.max(760, aircraftPosition.y + extent, waypointPosition.y + 40);
+    const left = Math.min(0, origin.x - extent, aircraftPosition.x - 210, waypointPosition.x - 100);
+    const top = Math.min(0, origin.y - extent, aircraftPosition.y - 110, waypointPosition.y - 40);
+    const right = Math.max(900, origin.x + extent, aircraftPosition.x + 210, waypointPosition.x + 100);
+    const bottom = Math.max(760, origin.y + extent, aircraftPosition.y + 130, waypointPosition.y + 40);
     $('radar').setAttribute('viewBox', `${left} ${top} ${right - left} ${bottom - top}`);
     $('config-rose').textContent = cfg.rose ? `RŮŽICE ${cfg.rose}°` : 'BEZ RŮŽICE';
     $('config-step').textContent = `CÍLE PO ${cfg.step}°`;
@@ -347,6 +364,7 @@
     });
     $('rose-numbers').checked = settings.showDegrees;
     $('moving-aircraft').checked = settings.moving;
+    $('random-position').checked = settings.randomPosition;
     $('tolerance').value = settings.tolerance;
     $('tolerance-output').textContent = `±${settings.tolerance}°`;
     $('duration').value = settings.duration;
@@ -418,8 +436,9 @@
       const crossingAngles = [45, 60, 75, 90, 105, 120, 135, -45, -60, -75, -90, -105, -120, -135];
       aircraft.heading = M.normalize(target + crossingAngles[Math.floor(Math.random() * crossingAngles.length)]);
     }
-    aircraftPosition = {...CENTER};
-    waypointPosition = M.point(target, radius);
+    const positions = M.placeTargets(target, radius, activeConfig.randomPosition);
+    aircraftPosition = positions.aircraft;
+    waypointPosition = positions.waypoint;
     trackHistory = [];
     radarElapsed = 0;
     questionSeconds = 0;
@@ -529,7 +548,7 @@
     showSession(completed);
   }
   function configDescription(cfg) {
-    return `${cfg.rose ? 'Růžice ' + cfg.rose + '° ' + (cfg.showDegrees ? 's čísly' : 'bez čísel') : 'Bez růžice'} · ${cfg.moving ? 'počáteční cíle' : 'cíle'} po ${cfg.step}° · tolerance ±${cfg.tolerance}° · ${cfg.mode === 'timed' ? 'test ' + cfg.duration + ' s' : 'volný trénink'}${cfg.moving ? ' · pohyb 2,5 s' : ''}`;
+    return `${cfg.rose ? 'Růžice ' + cfg.rose + '° ' + (cfg.showDegrees ? 's čísly' : 'bez čísel') : 'Bez růžice'} · ${cfg.moving ? 'počáteční cíle' : 'cíle'} po ${cfg.step}° · tolerance ±${cfg.tolerance}° · ${cfg.mode === 'timed' ? 'test ' + cfg.duration + ' s' : 'volný trénink'}${cfg.moving ? ' · pohyb 2,5 s' : ''}${cfg.randomPosition ? ' · náhodná poloha' : ''}`;
   }
   function showSession(session) {
     const summary = M.summarize(session.records);
@@ -560,8 +579,9 @@
     writeStorage(STORAGE_SETTINGS, settings);
     // Keep the ready-state example on the selected target grid as well.
     target = M.normalize(Math.round(target / settings.step) * settings.step);
-    aircraftPosition = {...CENTER};
-    waypointPosition = M.point(target, radius);
+    const positions = M.placeTargets(target, radius, settings.randomPosition);
+    aircraftPosition = positions.aircraft;
+    waypointPosition = positions.waypoint;
     trackHistory = [];
     radarElapsed = 0;
     renderSettings(); renderRadar();
@@ -572,6 +592,7 @@
   }));
   $('rose-numbers').addEventListener('change', event => updateSettings('showDegrees', event.target.checked));
   $('moving-aircraft').addEventListener('change', event => updateSettings('moving', event.target.checked));
+  $('random-position').addEventListener('change', event => updateSettings('randomPosition', event.target.checked));
   $('tolerance').addEventListener('input', event => updateSettings('tolerance', Number(event.target.value)));
   $('duration').addEventListener('change', event => updateSettings('duration', Number(event.target.value)));
   $('heading-input').addEventListener('input', event => {
@@ -626,6 +647,11 @@
     if (document.hidden && phase === 'aim' && !paused) setPaused(true);
   });
   function updateUtc() { $('utc').textContent = new Date().toISOString().slice(11, 19); }
+  if (settings.randomPosition) {
+    const positions = M.placeTargets(target, radius, true);
+    aircraftPosition = positions.aircraft;
+    waypointPosition = positions.waypoint;
+  }
   renderSettings(); renderRadar(); renderStats(); renderControls(); updateUtc();
   setInterval(tick, 100);
   setInterval(updateUtc, 1000);
