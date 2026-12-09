@@ -2,11 +2,13 @@
 (() => {
   'use strict';
   const M = window.HeadingMath;
+  const SECTOR = window.HeadingSector;
   const $ = id => document.getElementById(id);
   const NS = 'http://www.w3.org/2000/svg';
   const COLORS = {green: '#b5db8b', cyan: '#95d8e0', red: '#fb8f91', muted: '#9bb0bd'};
   const CENTER = {x: 450, y: 380};
-  const DEFAULT = {rose: 90, showDegrees: false, moving: false, randomPosition: false, step: 15, tolerance: 5, mode: 'practice', duration: 120};
+  const DEFAULT = {rose: 90, showDegrees: false, moving: false, randomPosition: false, scene: 'classic', motionSpeed: 1, step: 15, tolerance: 5, mode: 'practice', duration: 120};
+  const MOTION_SPEEDS = [.25, .5, 1, 2, 5, 10, 20];
   const RADAR_INTERVAL = 2.5;
   const UNITS_PER_NM = 25;
   const STORAGE_SETTINGS = 'heading-lab.settings.v1';
@@ -35,6 +37,8 @@
       showDegrees: typeof source.showDegrees === 'boolean' ? source.showDegrees : fallbackShowDegrees,
       moving: source.moving === true,
       randomPosition: source.randomPosition === true,
+      scene: source.scene === 'simcity' ? 'simcity' : 'classic',
+      motionSpeed: MOTION_SPEEDS.includes(source.motionSpeed) ? source.motionSpeed : 1,
       step: [5, 15, 30].includes(source.step) ? source.step : DEFAULT.step,
       tolerance: Number.isInteger(source.tolerance) && source.tolerance >= 0 && source.tolerance <= 15 ? source.tolerance : DEFAULT.tolerance,
       mode: source.mode === 'timed' ? 'timed' : 'practice',
@@ -60,6 +64,8 @@
   let target = 315;
   let radius = 245;
   let fixIndex = 0;
+  let sectorRoute = null;
+  let motionStopped = false;
   let aircraft = {...AIRCRAFT[0], heading: 90};
   let aircraftPosition = {...CENTER};
   let waypointPosition = M.point(target, radius);
@@ -71,9 +77,14 @@
   let expired = false;
   let latestResult = null;
   let sessionDate = null;
+  const analytics = window.HeadingAnalyticsUI.create({history, getConfig: () => settings});
 
   const isActive = () => phase === 'aim' || phase === 'review';
   const currentConfig = () => isActive() ? activeConfig : settings;
+  const inSector = () => currentConfig().scene === 'simcity';
+  const destinationName = () => inSector() && sectorRoute ? sectorRoute.exit : FIXES[fixIndex];
+  const roseOrigin = () => inSector() || currentConfig().randomPosition ? CENTER : aircraftPosition;
+  const speedText = value => value.toLocaleString('cs-CZ') + '×';
   const decimal = value => value === null ? '—' : value.toLocaleString('cs-CZ', {minimumFractionDigits: 1, maximumFractionDigits: 1});
   const countText = value => `${value} ${value === 1 ? 'cíl' : value >= 2 && value <= 4 ? 'cíle' : 'cílů'}`;
   const escapeText = text => String(text).replace(/[&<>"']/g, character => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[character]));
@@ -92,7 +103,7 @@
   }
   function renderRose() {
     const parent = $('rose');
-    const origin = currentConfig().randomPosition ? CENTER : aircraftPosition;
+    const origin = roseOrigin();
     parent.setAttribute('transform', `translate(${origin.x - CENTER.x} ${origin.y - CENTER.y})`);
     parent.replaceChildren();
     const step = currentConfig().rose;
@@ -104,12 +115,41 @@
       if (currentConfig().showDegrees) label(parent, M.point(heading, 331), M.format(heading), {fill: cardinal ? '#bbcbd4' : '#8da3b0', 'font-size': cardinal ? 21 : 18});
     }
   }
+  function renderSector() {
+    const parent = $('sector-map'); parent.replaceChildren();
+    if (!inSector()) return;
+    parent.append(svgElement('circle', {cx: CENTER.x, cy: CENTER.y, r: SECTOR.RADIUS, fill: 'none', stroke: '#71909f', 'stroke-width': 1.4, 'stroke-dasharray': '5 6'}));
+    SECTOR.BOUNDARY.forEach(name => line(parent, CENTER, SECTOR.pixel(SECTOR.FIXES[name]), {stroke: '#3e545f', 'stroke-width': 1.1, 'stroke-dasharray': '12 19'}));
+    SECTOR.MAZES.forEach(maze => {
+      const points = maze.points.map(([x, y]) => SECTOR.pixel({x, y}));
+      parent.append(svgElement('polygon', {points: points.map(p => `${p.x},${p.y}`).join(' '), fill: 'none', stroke: '#456552', 'stroke-width': 1.4, opacity: .7}));
+      label(parent, SECTOR.pixel(maze.label), maze.name, {fill: '#668572', 'font-size': 11});
+    });
+    SECTOR.DISTANCES.forEach(([text, x, y]) => label(parent, SECTOR.pixel({x, y}), text, {fill: '#5e7784', 'font-size': 13}));
+    Object.entries(SECTOR.FIXES).forEach(([name, fix]) => {
+      if (sectorRoute && name === sectorRoute.exit) return;
+      const p = SECTOR.pixel(fix), entry = sectorRoute && name === sectorRoute.entry;
+      const color = entry ? COLORS.cyan : name === 'CAP' ? '#bbd0d9' : '#8ca1ab';
+      if (entry) parent.append(svgElement('circle', {cx: p.x, cy: p.y, r: 13, fill: 'none', stroke: color, opacity: .7, 'stroke-dasharray': '3 3'}));
+      if (fix.kind === 'fix') parent.append(svgElement('path', {d: `M${p.x} ${p.y - 5} l4.5 8 h-9 Z`, fill: color}));
+      else if (fix.kind === 'vor') {
+        parent.append(svgElement('rect', {x: p.x - 4, y: p.y - 4, width: 8, height: 8, fill: 'none', stroke: color}));
+        parent.append(svgElement('circle', {cx: p.x, cy: p.y, r: 1.5, fill: color}));
+      } else parent.append(svgElement('circle', {cx: p.x, cy: p.y, r: 4, fill: 'none', stroke: color, 'stroke-dasharray': '1 2'}));
+      const flip = ['KSC', 'GPZ', 'LDZ', 'VOK', 'CDA'].includes(name);
+      label(parent, {x: p.x + (flip ? -12 : 12), y: p.y + 2}, name, {fill: color, 'text-anchor': flip ? 'end' : 'start', 'font-size': name === 'CAP' ? 18 : 15, stroke: '#19252e', 'stroke-width': 4, 'paint-order': 'stroke fill'});
+    });
+    label(parent, {x: CENTER.x, y: CENTER.y + SECTOR.RADIUS + 22}, 'FIR · 49 NM', {fill: '#8ba8b5', 'font-size': 13});
+    line(parent, {x: 100, y: 692}, {x: 100 + 10 * SECTOR.SCALE, y: 692}, {stroke: '#78909d', 'stroke-width': 2});
+    for (const x of [100, 100 + 10 * SECTOR.SCALE]) line(parent, {x, y: 687}, {x, y: 697}, {stroke: '#78909d'});
+    label(parent, {x: 100, y: 675}, '10 NM', {fill: '#8ca1ab', 'font-size': 13, 'text-anchor': 'start'});
+  }
   function renderAircraft() {
     const parent = $('aircraft');
     parent.replaceChildren();
     const p = waypointPosition;
-    const side = p.x >= aircraftPosition.x ? -1 : 1;
-    const vertical = p.y >= aircraftPosition.y ? -1 : 1;
+    const side = inSector() && Math.abs(aircraftPosition.x - CENTER.x) > 90 ? (aircraftPosition.x > CENTER.x ? -1 : 1) : p.x >= aircraftPosition.x ? -1 : 1;
+    const vertical = inSector() ? (aircraftPosition.y < CENTER.y ? 1 : -1) : p.y >= aircraftPosition.y ? -1 : 1;
     const anchor = side === 1 ? 'start' : 'end';
     const labelX = aircraftPosition.x + side * 54;
     const labelY = aircraftPosition.y + vertical * 58;
@@ -127,6 +167,9 @@
     label(parent, {x: labelX, y: labelY}, aircraft.call, {fill: COLORS.cyan, 'text-anchor': anchor, 'font-size': 20});
     label(parent, {x: labelX, y: labelY + 24}, `${aircraft.level}  ${aircraft.speed}`, {fill: COLORS.cyan, 'text-anchor': anchor, 'font-size': 17});
     label(parent, {x: labelX, y: labelY + 47}, `${aircraft.type}  H${M.format(aircraft.heading)}`, {fill: '#779ba7', 'text-anchor': anchor, 'font-size': 14});
+    if (inSector()) parent.querySelectorAll('text').forEach(text => {
+      text.setAttribute('stroke', '#19252e'); text.setAttribute('stroke-width', '4'); text.setAttribute('paint-order', 'stroke fill');
+    });
   }
   function renderWaypoint() {
     const parent = $('waypoint');
@@ -134,7 +177,7 @@
     parent.replaceChildren();
     parent.append(svgElement('path', {d: `M${p.x} ${p.y - 9} l8 14 h-16 Z`, fill: '#19252e', stroke: COLORS.green, 'stroke-width': 1.8}));
     const right = p.x < 700;
-    label(parent, {x: p.x + (right ? 16 : -16), y: p.y - 1}, FIXES[fixIndex], {fill: COLORS.green, 'text-anchor': right ? 'start' : 'end', 'font-size': 20});
+    label(parent, {x: p.x + (right ? 16 : -16), y: p.y - 1}, destinationName(), {fill: COLORS.green, 'text-anchor': right ? 'start' : 'end', 'font-size': 20, stroke: '#19252e', 'stroke-width': 4, 'paint-order': 'stroke fill'});
   }
   function renderSolution() {
     const parent = $('solution');
@@ -165,11 +208,16 @@
     $('user-legend').innerHTML = `<i class="user-line"></i>${result.error === 0 ? 'Tvůj heading · shodný' : 'Tvůj heading'}`;
   }
   function renderRadar() {
-    renderRose(); renderSolution(); renderWaypoint(); renderAircraft();
+    renderSector(); renderRose(); renderSolution(); renderWaypoint(); renderAircraft();
     const cfg = currentConfig();
-    const origin = cfg.randomPosition ? CENTER : aircraftPosition;
+    const origin = roseOrigin();
     $('range-rings').setAttribute('transform', `translate(${origin.x - CENTER.x} ${origin.y - CENTER.y})`);
+    $('range-rings').style.display = inSector() ? 'none' : '';
     $('motion-indicator').hidden = !cfg.moving;
+    $('motion-indicator').textContent = motionStopped ? 'POHYB ZASTAVEN U HRANICE FIR' : `RADAR 2,5 S · POHYB ${speedText(cfg.motionSpeed)}${inSector() ? '' : ' · VNĚJŠÍ KRUH 10 NM'}`;
+    $('scene-label').textContent = inSector() ? 'SIMCITY' : 'TRAINING';
+    $('scope-route').hidden = !inSector() || !sectorRoute;
+    if (inSector() && sectorRoute) $('scope-route').innerHTML = `<span>VSTUP <b>${sectorRoute.entry}</b></span><span>VÝSTUP <b>${sectorRoute.exit}</b></span>`;
     // Only expand the viewport when needed, keeping the whole moving rose visible.
     const extent = cfg.rose ? 355 : 270;
     const left = Math.min(0, origin.x - extent, aircraftPosition.x - 210, waypointPosition.x - 100);
@@ -178,7 +226,7 @@
     const bottom = Math.max(760, origin.y + extent, aircraftPosition.y + 130, waypointPosition.y + 40);
     $('radar').setAttribute('viewBox', `${left} ${top} ${right - left} ${bottom - top}`);
     $('config-rose').textContent = cfg.rose ? `RŮŽICE ${cfg.rose}°` : 'BEZ RŮŽICE';
-    $('config-step').textContent = `CÍLE PO ${cfg.step}°`;
+    $('config-step').textContent = inSector() ? `SIMCITY · KROK ${cfg.step}°` : `CÍLE PO ${cfg.step}°`;
     $('config-tolerance').textContent = `TOLERANCE ±${cfg.tolerance}°`;
   }
 
@@ -190,6 +238,11 @@
     $('rose-numbers').checked = settings.showDegrees;
     $('moving-aircraft').checked = settings.moving;
     $('random-position').checked = settings.randomPosition;
+    $('random-position').disabled = settings.scene === 'simcity';
+    $('random-position-note').textContent = settings.scene === 'simcity' ? 'V módu růžice určuje start vstupní bod.' : 'Letadlo začíná mimo střed, růžice zůstává na místě.';
+    $('motion-speed').value = String(settings.motionSpeed);
+    $('motion-speed').disabled = !settings.moving;
+    $('scene-note').hidden = settings.scene !== 'simcity';
     $('tolerance').value = settings.tolerance;
     $('tolerance-output').textContent = `±${settings.tolerance}°`;
     $('duration').value = settings.duration;
@@ -231,8 +284,8 @@
     const review = phase === 'review';
     $('phase-badge').textContent = paused ? 'PAUZA' : phase === 'aim' ? 'ODHAD HEADINGU' : review ? 'ROZBOR' : phase === 'finished' ? 'DOKONČENO' : 'PŘIPRAVENO';
     $('round-label').textContent = active ? `CÍL ${review ? records.length : records.length + 1} / ${activeConfig.mode === 'practice' ? 'TRÉNINK' : 'TEST'}` : phase === 'finished' ? 'DOKONČENÉ CVIČENÍ' : 'TVÉ CVIČENÍ';
-    $('task-title').textContent = active ? `${aircraft.call} → ${FIXES[fixIndex]}` : phase === 'finished' ? 'Další cvičení?' : 'Každý stupeň se počítá.';
-    $('task-copy').innerHTML = active ? review ? 'Porovnej oba směry. Pokračuj, až si odpověď projdeš.' : `Jaký heading přivede letadlo <b>${aircraft.call}</b> k waypointu <b>${FIXES[fixIndex]}</b>?` : phase === 'finished' ? 'Uprav si obtížnost, nebo zkus stejnou kombinaci ještě jednou.' : 'Odhadni heading z letadla k waypointu. Nastav si podmínky a začni.';
+    $('task-title').textContent = active ? `${aircraft.call} → ${destinationName()}` : phase === 'finished' ? 'Další cvičení?' : 'Každý stupeň se počítá.';
+    $('task-copy').innerHTML = active ? review ? 'Porovnej oba směry. Pokračuj, až si odpověď projdeš.' : `Jaký heading přivede letadlo <b>${aircraft.call}</b> ${inSector() ? 'k výstupnímu bodu' : 'k waypointu'} <b>${destinationName()}</b>?` : phase === 'finished' ? 'Uprav si obtížnost, nebo zkus stejnou kombinaci ještě jednou.' : 'Odhadni heading z letadla k waypointu. Nastav si podmínky a začni.';
     $('answer-area').hidden = phase !== 'aim';
     $('heading-input').disabled = paused || phase !== 'aim';
     $('keypad').querySelectorAll('button').forEach(button => { button.disabled = paused || phase !== 'aim'; });
@@ -253,6 +306,7 @@
     if (matchMedia('(min-width: 781px)').matches && navigator.maxTouchPoints === 0) $('heading-input').focus({preventScroll: true});
   }
   function nextTarget() {
+    const previousTarget = target;
     target = M.pickHeading(activeConfig.step, target);
     radius = 211 + Math.random() * 43;
     fixIndex = (fixIndex + 1 + Math.floor(Math.random() * (FIXES.length - 1))) % FIXES.length;
@@ -264,6 +318,15 @@
     const positions = M.placeTargets(target, radius, activeConfig.randomPosition);
     aircraftPosition = positions.aircraft;
     waypointPosition = positions.waypoint;
+    sectorRoute = null;
+    if (activeConfig.scene === 'simcity') {
+      sectorRoute = SECTOR.pickRoute(activeConfig.step, previousTarget);
+      aircraftPosition = sectorRoute.aircraft;
+      waypointPosition = sectorRoute.waypoint;
+      target = sectorRoute.target; radius = sectorRoute.distance;
+      aircraft.heading = sectorRoute.inbound;
+    }
+    motionStopped = false;
     trackHistory = [];
     radarElapsed = 0;
     questionSeconds = 0;
@@ -285,16 +348,21 @@
     nextTarget(); renderStats();
   }
   function updateRadarPosition(elapsed, allowUpdate) {
-    if (!activeConfig.moving) return;
+    if (!activeConfig.moving || motionStopped) return;
     radarElapsed += elapsed;
     const steps = Math.floor((radarElapsed + 1e-9) / RADAR_INTERVAL);
     if (!allowUpdate || steps === 0) return;
+    const advance = seconds => activeConfig.scene === 'simcity'
+      ? SECTOR.travel(aircraftPosition, aircraft.heading, aircraft.speed, seconds, activeConfig.motionSpeed)
+      : {position: M.move(aircraftPosition, aircraft.heading, aircraft.speed, seconds * activeConfig.motionSpeed, UNITS_PER_NM), stopped: false};
     // Retain the last three actual returns, even after a delayed timer callback.
     for (let step = Math.max(0, steps - 3); step < steps; step++) {
-      trackHistory.push(M.move(aircraftPosition, aircraft.heading, aircraft.speed, step * RADAR_INTERVAL, UNITS_PER_NM));
+      trackHistory.push(advance(step * RADAR_INTERVAL).position);
     }
     trackHistory = trackHistory.slice(-3);
-    aircraftPosition = M.move(aircraftPosition, aircraft.heading, aircraft.speed, steps * RADAR_INTERVAL, UNITS_PER_NM);
+    const moved = advance(steps * RADAR_INTERVAL);
+    aircraftPosition = moved.position;
+    motionStopped = moved.stopped;
     radarElapsed = Math.max(0, radarElapsed - steps * RADAR_INTERVAL);
     target = M.answerHeading(aircraftPosition, waypointPosition);
     radius = Math.hypot(waypointPosition.x - aircraftPosition.x, waypointPosition.y - aircraftPosition.y);
@@ -324,6 +392,7 @@
     const currentTarget = activeConfig.moving ? M.answerHeading(aircraftPosition, waypointPosition) : target;
     latestResult = {...M.assess(answer, currentTarget, activeConfig.tolerance), seconds: questionSeconds};
     records.push(latestResult);
+    analytics.record(latestResult, activeConfig);
     phase = 'review';
     if (answer !== null) $('heading-input').value = M.format(answer);
     renderStats(); renderRadar(); renderControls();
@@ -373,7 +442,7 @@
     showSession(completed);
   }
   function configDescription(cfg) {
-    return `${cfg.rose ? 'Růžice ' + cfg.rose + '° ' + (cfg.showDegrees ? 's čísly' : 'bez čísel') : 'Bez růžice'} · ${cfg.moving ? 'počáteční cíle' : 'cíle'} po ${cfg.step}° · tolerance ±${cfg.tolerance}° · ${cfg.mode === 'timed' ? 'test ' + cfg.duration + ' s' : 'volný trénink'}${cfg.moving ? ' · pohyb 2,5 s' : ''}${cfg.randomPosition ? ' · náhodná poloha' : ''}`;
+    return `${cfg.scene === 'simcity' ? 'Růžice SimCity · ' : ''}${cfg.rose ? 'Růžice ' + cfg.rose + '° ' + (cfg.showDegrees ? 's čísly' : 'bez čísel') : 'Bez růžice'} · ${cfg.moving ? 'počáteční cíle' : 'cíle'} po ${cfg.step}° · tolerance ±${cfg.tolerance}° · ${cfg.mode === 'timed' ? 'test ' + cfg.duration + ' s' : 'volný trénink'}${cfg.moving ? ' · pohyb ' + speedText(cfg.motionSpeed) + ', krok 2,5 s' : ''}${cfg.randomPosition && cfg.scene !== 'simcity' ? ' · náhodná poloha' : ''}`;
   }
   function showSession(session) {
     const summary = M.summarize(session.records);
@@ -402,22 +471,31 @@
     if (isActive()) return;
     settings = validConfig({...settings, [key]: value});
     writeStorage(STORAGE_SETTINGS, settings);
+    if (key === 'scene' && settings.scene === 'classic') radius = 245;
     // Keep the ready-state example on the selected target grid as well.
     target = M.normalize(Math.round(target / settings.step) * settings.step);
     const positions = M.placeTargets(target, radius, settings.randomPosition);
     aircraftPosition = positions.aircraft;
     waypointPosition = positions.waypoint;
+    sectorRoute = null;
+    if (settings.scene === 'simcity') {
+      sectorRoute = SECTOR.pickRoute(settings.step);
+      aircraftPosition = sectorRoute.aircraft; waypointPosition = sectorRoute.waypoint;
+      target = sectorRoute.target; radius = sectorRoute.distance; aircraft.heading = sectorRoute.inbound;
+    }
+    motionStopped = false;
     trackHistory = [];
     radarElapsed = 0;
     renderSettings(); renderRadar();
   }
   document.querySelectorAll('[data-setting]').forEach(button => button.addEventListener('click', () => {
     const key = button.dataset.setting;
-    updateSettings(key, key === 'mode' ? button.dataset.value : Number(button.dataset.value));
+    updateSettings(key, ['mode', 'scene'].includes(key) ? button.dataset.value : Number(button.dataset.value));
   }));
   $('rose-numbers').addEventListener('change', event => updateSettings('showDegrees', event.target.checked));
   $('moving-aircraft').addEventListener('change', event => updateSettings('moving', event.target.checked));
   $('random-position').addEventListener('change', event => updateSettings('randomPosition', event.target.checked));
+  $('motion-speed').addEventListener('change', event => updateSettings('motionSpeed', Number(event.target.value)));
   $('tolerance').addEventListener('input', event => updateSettings('tolerance', Number(event.target.value)));
   $('duration').addEventListener('change', event => updateSettings('duration', Number(event.target.value)));
   $('heading-input').addEventListener('input', event => {
@@ -443,6 +521,10 @@
   $('pause-button').addEventListener('click', () => setPaused(!paused));
   $('resume-button').addEventListener('click', () => setPaused(false));
   $('history-button').addEventListener('click', showHistory);
+  $('analytics-button').addEventListener('click', () => {
+    if (isActive() && !paused) setPaused(true);
+    analytics.open();
+  });
   $('help-button').addEventListener('click', () => {
     if (isActive() && !paused) setPaused(true);
     $('help-dialog').showModal();
@@ -472,7 +554,11 @@
     if (document.hidden && phase === 'aim' && !paused) setPaused(true);
   });
   function updateUtc() { $('utc').textContent = new Date().toISOString().slice(11, 19); }
-  if (settings.randomPosition) {
+  if (settings.scene === 'simcity') {
+    sectorRoute = SECTOR.pickRoute(settings.step);
+    aircraftPosition = sectorRoute.aircraft; waypointPosition = sectorRoute.waypoint;
+    target = sectorRoute.target; radius = sectorRoute.distance; aircraft.heading = sectorRoute.inbound;
+  } else if (settings.randomPosition) {
     const positions = M.placeTargets(target, radius, true);
     aircraftPosition = positions.aircraft;
     waypointPosition = positions.waypoint;

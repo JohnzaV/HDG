@@ -20,6 +20,82 @@
 .motion-setting .rose-numbers-toggle{font-size:12px}.motion-note{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+/* Long-term profile: contained in its own dialog so the radar layout stays intact. */
+.analytics-launch{display:flex;align-items:center;gap:8px;min-height:36px;padding:7px 11px;background:#1e2d36;border:1px solid #425762;border-radius:4px;color:#c3d5df;font-size:14px}
+.analytics-launch svg{width:18px;height:18px;fill:none;stroke:var(--cyan);stroke-width:1.2}
+.analytics-launch.storage-warning:after{content:"!";color:var(--red);font-weight:700}
+.analytics-modal{max-width:1080px;padding:28px 32px;background:#16232c;font-size:16px;scrollbar-color:#506674 #16232c}
+.analytics-modal p{font-size:14px;line-height:1.65}
+.analytics-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:22px 0}
+.analytics-heading h2{margin:0 0 7px;font-size:30px}
+.analytics-heading p{margin:0;color:#91a9b5;font-size:14px}
+.analytics-local{border:1px solid #415962;border-radius:3px;padding:6px 9px;color:#90b3b8;font:12px var(--mono);white-space:nowrap}
+.analytics-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.analytics-filters label{display:flex;flex-direction:column;gap:7px;color:#a8beca;font-size:14px;min-width:0}
+.analytics-filters select{width:100%;min-width:0;font-size:14px;padding:10px 28px 10px 10px;background-color:#20333e;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2395b1bf' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;text-overflow:ellipsis}
+.analytics-modal .analytics-filter-note{font-size:13px;color:#91a9b5;margin:10px 0 19px}
+.analytics-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #344c59;border-radius:5px;background:#1a2b36;margin-bottom:22px;overflow:hidden}
+.analytics-metric{padding:18px 17px;border-right:1px solid #344c59}
+.analytics-metric:last-child{border:0}
+.analytics-metric>span{display:block;color:#9bb2bf;font:12px var(--mono);letter-spacing:.3px}
+.analytics-metric strong{display:block;font:27px var(--mono);margin:10px 0 7px;color:#e5edf0}
+.analytics-metric small{color:#8fa8b6;font-size:12px}
+.analytics-map-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr);gap:24px;align-items:start}
+.analytics-map-panel{background:#12212a;border:1px solid #344b58;border-radius:5px;padding:16px 16px 13px}
+.analytics-map-caption{display:flex;justify-content:space-between;gap:8px;font:12px var(--mono);letter-spacing:.4px;color:#94acba}
+#analytics-target{display:block;width:100%;height:auto;margin:9px auto 0;overflow:visible}
+.analytics-sector{cursor:pointer;outline:none}
+.analytics-sector:hover>path,.analytics-sector:focus-visible>path{stroke:#dbeff2;stroke-width:3}
+.analytics-legend{padding:0 7px}
+.analytics-legend>div:first-child{display:flex;justify-content:space-between;gap:10px;color:#a4bcc8;font:12px var(--mono)}
+.analytics-gradient{height:5px;margin:9px 0 12px;border-radius:5px;background:linear-gradient(90deg,#91cf87,#e1be6e,#f47377)}
+.analytics-modal .analytics-legend p{font-size:12px;color:#8ba3b1;margin:0}
+.analytics-legend i{display:inline-block;width:10px;height:10px;border:1px solid #718894;background:#3c4c57;margin-right:4px}
+.analytics-detail-panel{border:1px solid #48616e;border-radius:5px;padding:22px;background:#1b2d38}
+.analytics-eyebrow{font:12px var(--mono);letter-spacing:1px;color:#9cb7c5}
+.analytics-detail-panel h3{font:29px var(--mono);font-weight:400;margin:12px 0 5px;color:#e5f1f3}
+.analytics-modal .analytics-sample-count{font-size:13px;margin:0 0 20px;color:#8faab9}
+.analytics-detail-panel dl{margin:0}
+.analytics-detail-panel dl>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #344c59;font-size:14px}
+.analytics-detail-panel dt{color:#a7becc}
+.analytics-detail-panel dd{margin:0;font-family:var(--mono)}
+.analytics-detail-panel p:last-child{margin-bottom:0}
+.analytics-modal .analytics-low-sample{color:#d8bf82;font-size:13px}
+.analytics-insight{display:block;text-align:left;width:100%;margin-top:13px;padding:16px 18px;border:1px solid #45664e;border-radius:5px;background:#20372f}
+.analytics-insight.weak{background:#352b30;border-color:#785157}
+.analytics-insight>span{display:block;color:#b5db8b;font-size:14px}
+.analytics-insight.weak>span{color:#fb9b9e}
+.analytics-insight strong{display:block;margin:7px 0;font:21px var(--mono);color:#e1ebdf;font-weight:400}
+.analytics-insight.weak strong{color:#f3d9db}
+.analytics-insight small{display:block;font-size:13px;color:#b1c2bb;line-height:1.5}
+.analytics-insight.weak small{color:#c6b5ba}
+.analytics-modal .analytics-ranking-note{padding:17px 18px;margin:13px 0 0;border:1px dashed #3e5866;border-radius:5px;font-size:13px;color:#9bb2c0}
+.analytics-notice{background:#283632;border:1px solid #596a52;border-radius:4px;padding:13px 17px;color:#cbd6c2!important;margin:15px 0 20px}
+.analytics-notice p{margin:0 0 12px}
+.analytics-notice .text-button{margin-left:18px;font-size:14px}
+#analytics-storage-note{background:#382c2e;border-color:#85585d;color:#f0b5b7!important}
+.analytics-table-section{margin:24px 0 0;border:1px solid #344c59;border-radius:5px;background:#192a34}
+.analytics-table-section summary{padding:15px 18px;cursor:pointer;font-size:14px;color:#bdd2dc}
+.analytics-table-scroll{overflow:auto;padding:0 14px 12px}
+.analytics-table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:right;font-family:var(--mono)}
+.analytics-table td,.analytics-table th{border-bottom:1px solid #304754;padding:11px 9px;font-weight:400}
+.analytics-table thead th{color:#8fa9b9;font-size:13px}
+.analytics-table th:first-child{text-align:left}
+.analytics-table .text-button{font:14px var(--mono);color:#b4cad7;padding:3px}
+.analytics-table .selected{background:#263e49}
+.analytics-data-note{margin:18px 0;color:#8ba5b6}
+.analytics-modal .analytics-data-note p{font-size:12px;line-height:1.65;margin:8px 0;color:#8ba5b6}
+.analytics-backup{border-top:1px solid #344c59;margin-top:22px;padding-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.analytics-backup h3{font-size:16px;font-weight:500;margin:0 0 7px}
+.analytics-modal .analytics-backup p{font-size:13px;margin:0;color:#9db6c5}
+.analytics-backup-actions{display:flex;flex-direction:column;gap:9px}
+.secondary{background:#243c48;border:1px solid #567483;border-radius:4px;color:#cce0ea;padding:11px 15px;font-size:14px;min-height:42px}
+#analytics-file-status{color:var(--cyan);margin:12px 0 0;font-size:13px}
+@media(max-width:780px){.header-right{gap:12px}.analytics-modal{padding:22px}.analytics-map-layout{gap:16px;grid-template-columns:minmax(0,1fr) minmax(230px,1fr)}.analytics-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-metric{border-bottom:1px solid #344c59}.analytics-metric:nth-child(2){border-right:0}.analytics-metric:nth-child(3){border-bottom:0}.analytics-local{display:none}.analytics-detail-panel{padding:17px}.analytics-filters{grid-template-columns:1fr 1fr}.analytics-filters label:first-child{grid-column:1/-1}}
+@media(max-width:600px){.analytics-modal{width:calc(100% - 16px);padding:19px 16px;max-height:94dvh}.analytics-heading{margin:19px 0}.analytics-heading h2{font-size:25px}.analytics-map-layout{grid-template-columns:1fr}.analytics-side{display:grid;grid-template-columns:1fr;gap:0}.analytics-map-panel{padding:14px 10px}.analytics-backup{grid-template-columns:1fr;gap:14px}.analytics-backup-actions{flex-direction:row;flex-wrap:wrap}.analytics-launch{padding:6px 8px;gap:6px;font-size:12px;min-height:32px}.analytics-launch svg{width:16px;height:16px}.header-right{gap:9px}.analytics-modal .panel-eyebrow{font-size:11px}.analytics-map-caption{font-size:11px}.analytics-insight{margin-top:12px}.analytics-metric{padding:16px 13px}.analytics-metric strong{font-size:25px}.analytics-metric>span{font-size:11px}}
+.scope-route{position:absolute;right:17px;top:17px;z-index:1;display:flex;flex-direction:column;gap:8px;font:11px var(--mono);letter-spacing:.5px;color:#8da7b5;pointer-events:none}.scope-route b{font-weight:500;color:var(--cyan);margin-left:7px}.scope-route span:last-child b{color:var(--green)}.motion-speed-setting{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 8px;font-size:12px;color:#b1c3ce}.motion-speed-setting select{font-size:12px;min-height:32px;max-width:145px}.motion-speed-setting select:disabled{opacity:.45}.scene-setting .motion-note{margin-top:10px;line-height:1.55}.scene-setting .mode-segments button{font-size:11px;min-height:39px}
+@media(max-width:560px){.scope-route{font-size:8px;top:12px;right:12px;gap:6px}#sector-map text{font-size:19px}#sector-map text[font-size="11"],#sector-map text[font-size="13"]{font-size:14px}.motion-speed-setting{font-size:13px}.motion-speed-setting select{font-size:13px}.scene-setting .mode-segments button{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -28,7 +104,7 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 2v6M30 16h-6M16 30v-6M2 16h6M16 16l8-8"/><rect x="13" y="13" width="6" height="6"/></svg>
       <span>HEADING<span class="brand-light"> / LAB</span><small>RADAROVÝ TRÉNINK</small></span>
     </a>
-    <div class="header-right"><span class="utc"><span id="utc">00:00:00</span> UTC</span><button class="icon-button" id="help-button" aria-label="Jak hrát" title="Jak hrát">?</button></div>
+    <div class="header-right"><span class="utc"><span id="utc">00:00:00</span> UTC</span><button class="analytics-launch" id="analytics-button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 1v5M23 12h-5M12 23v-5M1 12h5"/></svg>Statistiky</button><button class="icon-button" id="help-button" aria-label="Jak hrát" title="Jak hrát">?</button></div>
   </header>
 
   <main class="workspace">
@@ -41,15 +117,17 @@
       </div>
 
       <div class="radar-panel">
-        <div class="radar-toolbar"><div class="scope-title"><span class="status-dot"></span> SECTOR <b>TRAINING</b><span class="toolbar-divider"></span><span>NORTH UP</span></div><div class="radar-actions"><span id="phase-badge">PŘIPRAVENO</span><button id="pause-button" class="small-button" disabled>Pauza</button></div></div>
+        <div class="radar-toolbar"><div class="scope-title"><span class="status-dot"></span> SECTOR <b id="scene-label">TRAINING</b><span class="toolbar-divider"></span><span>NORTH UP</span></div><div class="radar-actions"><span id="phase-badge">PŘIPRAVENO</span><button id="pause-button" class="small-button" disabled>Pauza</button></div></div>
         <div class="time-track"><div id="time-fill"></div></div>
         <div class="scope" id="scope">
           <div class="scope-note">HDG TRAINING<span>BEZ VĚTRU</span><span id="motion-indicator" hidden>RADAR 2,5 S · VNĚJŠÍ KRUH 10 NM</span></div>
+          <div class="scope-route" id="scope-route" hidden></div>
           <svg id="radar" viewBox="0 0 900 760" role="img" aria-label="Radarový obraz. Letadlo a cílový waypoint.">
             <defs>
               <pattern id="radar-grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#26333d" stroke-width=".6"/></pattern>
             </defs>
             <rect width="900" height="760" fill="url(#radar-grid)" opacity=".4"/>
+            <g id="sector-map"></g>
             <g id="range-rings" fill="none" stroke="#34414a" stroke-width="1" opacity=".45"><circle cx="450" cy="380" r="125"/><circle cx="450" cy="380" r="250"/></g>
             <g id="rose"></g>
             <g id="solution"></g>
@@ -89,9 +167,10 @@
         <div class="settings-heading"><h2>Nastavení cvičení</h2><span id="settings-status">VLASTNÍ</span></div>
         <fieldset id="settings-fields">
           <legend class="sr-only">Nastavení pro další cvičení</legend>
+          <div class="setting scene-setting"><div class="setting-label">Prostředí <span>Způsob generování cílů</span></div><div class="segments mode-segments" role="group" aria-label="Prostředí cvičení"><button data-setting="scene" data-value="classic" aria-pressed="true">Klasický radar</button><button data-setting="scene" data-value="simcity" aria-pressed="false">Růžice SimCity</button></div><p class="motion-note" id="scene-note" hidden>Letadlo startuje na vstupním bodě a hledáš heading k zelenému výstupu. Pevné body dávají výchozí směry po 15°; Easy vybírá násobky 30°. Pohyb lze zapnout níže.</p></div>
           <div class="setting"><div class="setting-label">Růžice <span>Vizuální nápověda</span></div><div class="segments" role="group" aria-label="Obtížnost růžice"><button data-setting="rose" data-value="30" aria-pressed="false">Easy<small>po 30°</small></button><button data-setting="rose" data-value="90" aria-pressed="true">Medium<small>po 90°</small></button><button data-setting="rose" data-value="0" aria-pressed="false">Hard<small>bez růžice</small></button></div><label class="rose-numbers-toggle"><span>Čísla stupňů</span><span class="switch-control"><input id="rose-numbers" type="checkbox" aria-label="Zobrazit čísla stupňů"><span class="switch-track" aria-hidden="true"></span></span></label></div>
-          <div class="setting motion-setting"><label class="rose-numbers-toggle"><span>Pohyb letadla</span><span class="switch-control"><input id="moving-aircraft" type="checkbox" aria-label="Pohyb letadla"><span class="switch-track" aria-hidden="true"></span></span></label><p class="motion-note">Radarový krok po 2,5 s podle GS.</p><p class="motion-note">Při pohybu platí krok cílů pro začátek; aktuální heading se zaokrouhluje na 1°.</p></div>
-          <div class="setting motion-setting"><label class="rose-numbers-toggle"><span>Náhodná poloha letadla</span><span class="switch-control"><input id="random-position" type="checkbox" aria-label="Náhodná poloha letadla"><span class="switch-track" aria-hidden="true"></span></span></label><p class="motion-note">Letadlo začíná mimo střed, růžice zůstává na místě.</p></div>
+          <div class="setting motion-setting"><label class="rose-numbers-toggle"><span>Pohyb letadla</span><span class="switch-control"><input id="moving-aircraft" type="checkbox" aria-label="Pohyb letadla"><span class="switch-track" aria-hidden="true"></span></span></label><p class="motion-note">Radarový krok po 2,5 s podle GS.</p><div class="motion-speed-setting"><label for="motion-speed">Rychlost pohybu</label><select id="motion-speed"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1× · reálná GS</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="20">20×</option></select></div><p class="motion-note">Násobí posun podle GS. Čas odpovědi běží normálně.</p><p class="motion-note">Při pohybu platí krok cílů pro začátek; aktuální heading se zaokrouhluje na 1°.</p></div>
+          <div class="setting motion-setting"><label class="rose-numbers-toggle"><span>Náhodná poloha letadla</span><span class="switch-control"><input id="random-position" type="checkbox" aria-label="Náhodná poloha letadla"><span class="switch-track" aria-hidden="true"></span></span></label><p class="motion-note" id="random-position-note">Letadlo začíná mimo střed, růžice zůstává na místě.</p></div>
           <div class="setting"><div class="setting-label">Krok cílů <span>Nezávislý na růžici</span></div><div class="segments" role="group" aria-label="Jemnost cílů"><button data-setting="step" data-value="30" aria-pressed="false">Easy<small>30°</small></button><button data-setting="step" data-value="15" aria-pressed="true">Medium<small>15°</small></button><button data-setting="step" data-value="5" aria-pressed="false">Hard<small>5°</small></button></div></div>
           <div class="setting tolerance-setting"><label class="setting-label" for="tolerance">Tolerance zásahu <output id="tolerance-output" for="tolerance">±5°</output></label><input id="tolerance" type="range" min="0" max="15" step="1" value="5"><div class="range-labels"><span>Přesně · 0°</span><span>±15°</span></div></div>
           <div class="setting"><div class="setting-label">Režim <span>Rozbor vždy bez limitu</span></div><div class="segments mode-segments" role="group" aria-label="Herní režim"><button data-setting="mode" data-value="practice" aria-pressed="true">Volný trénink</button><button data-setting="mode" data-value="timed" aria-pressed="false">Test na čas</button></div><div id="duration-setting" hidden><label for="duration">Čas na odpovídání</label><select id="duration"><option value="60">60 sekund</option><option value="120" selected>120 sekund</option><option value="180">180 sekund</option></select></div></div>
@@ -100,9 +179,25 @@
       </section>
     </aside>
   </main>
-  <footer class="app-footer"><span>HEADING LAB <b>1.4</b></span><span>Odhadni. Zadej. Zkontroluj.</span><span>OSOBNÍ TRÉNINK</span></footer>
+  <footer class="app-footer"><span>HEADING LAB <b>1.6</b></span><span>Odhadni. Zadej. Zkontroluj.</span><span>OSOBNÍ TRÉNINK</span></footer>
 
-  <dialog id="help-dialog" class="modal"><div class="modal-heading"><span class="panel-eyebrow">BRIEFING</span><button class="icon-button close-dialog" aria-label="Zavřít nápovědu">×</button></div><h2>Odhad headingu.<br>V radarovém prostředí.</h2><p>Sever je nahoře. Ve výchozím režimu začíná letadlo uprostřed. Tvým úkolem je určit heading od letadla k zelenému waypointu. Počítáme s bezvětřím: heading se shoduje se směrem k bodu.</p><ol><li>Nastav si zvlášť <b>růžici</b>, <b>krok cílů</b> a <b>toleranci</b>.</li><li>Zadej kurz <b>000–360°</b> a stiskni <b>Enter</b>. Sever můžeš zadat jako 000 i 360.</li><li>Porovnej zelenou spojnici s červeným směrem své odpovědi. Dalším Enterem pokračuj.</li></ol><p>Volba <b>Náhodná poloha letadla</b> umístí letadlo pro každý nový cíl mimo střed růžice. Růžice i vzdálenostní kruhy pak zůstávají pevné. Správný heading vždy vede od letadla k waypointu. Mód je nezávislý na pohybu letadla a zachovává zvolený krok výchozích headingů.</p><p>Volba <b>Pohyb letadla</b> zapne radarové kroky po 2,5 s podle GS v labelu. Waypoint zůstává na místě. Růžice sleduje letadlo, pokud není zapnutá náhodná poloha. Krok cílů určuje výchozí směr; aktuální heading se při pohybu zaokrouhluje na celé stupně. Hodnotí se poloha z posledního zobrazeného radarového kroku při odeslání odpovědi. Pohyb se při pauze i rozboru zastaví.</p><p>V testu na čas ubíhá limit jen při odpovídání. Během rozboru, pauzy a po přepnutí do jiné karty se zastaví. Nezodpovězený cíl při vypršení času je chyba.</p><div class="help-colors"><span class="cyan">□ letadlo a jeho aktuální vektor</span><span class="green">△ cílový waypoint</span></div><p class="muted small-copy">Waypointy a letová data jsou cvičné. Vektor letadla znázorňuje jeho současný směr; hledáš nový heading k waypointu.</p></dialog>
+  <dialog id="analytics-dialog" class="modal analytics-modal" aria-labelledby="analytics-title">
+    <div class="modal-heading"><span class="panel-eyebrow">TVŮJ TRÉNINKOVÝ PROFIL</span><button class="icon-button close-dialog" aria-label="Zavřít statistiky">×</button></div>
+    <div class="analytics-heading"><div><h2 id="analytics-title">Každý směr má svůj příběh.</h2><p id="analytics-period"></p></div><span class="analytics-local">LOKÁLNÍ DATA</span></div>
+    <p id="analytics-storage-note" class="analytics-notice" role="status" hidden></p>
+    <div class="analytics-filters"><label>Nastavení<select id="analytics-profile"><option value="all">Všechna nastavení</option><option value="current">Aktuální nastavení hry</option></select></label><label>Mapa podle<select id="analytics-metric"><option value="meanError">Odchylky</option><option value="accuracy">Úspěšnosti</option><option value="meanTime">Času odpovědi</option></select></label><label>Rozdělení<select id="analytics-sector-size"><option value="30">Sektory po 30°</option><option value="90">Kvadranty po 90°</option></select></label></div>
+    <p id="analytics-filter-note" class="analytics-filter-note"></p>
+    <div class="analytics-summary" id="analytics-summary"></div>
+    <p id="analytics-empty" class="analytics-notice" hidden>Zatím tu nemáš pokusy pro tento výběr. Odehraj pár cílů a tvoje mapa začne vznikat. Odpovědi se započítávají hned, i před ukončením cvičení.</p>
+    <div class="analytics-map-layout"><div class="analytics-map-panel"><div class="analytics-map-caption"><span>MAPA HEADINGŮ</span><span>SEVER NAHOŘE</span></div><svg id="analytics-target" viewBox="0 0 510 510" role="group" aria-labelledby="analytics-chart-title"></svg><div class="analytics-legend"><div><span id="analytics-scale"></span><span id="analytics-scale-end"></span></div><div class="analytics-gradient"></div><p><i></i> Šedá = bez dat pro metriku · vyber sektor pro detail</p></div></div><div class="analytics-side"><section class="analytics-detail-panel"><span class="analytics-eyebrow">VYBRANÝ SMĚR</span><h3 id="analytics-detail-title"></h3><div id="analytics-detail" aria-live="polite"></div></section><div id="analytics-insights"></div></div></div>
+    <details class="analytics-table-section"><summary>Číselný přehled všech směrů</summary><div class="analytics-table-scroll"><table class="analytics-table"><thead><tr><th scope="col">Heading</th><th scope="col">Cílů</th><th scope="col">Úspěšnost</th><th scope="col">Odchylka</th><th scope="col">Čas</th></tr></thead><tbody id="analytics-table-body"></tbody></table></div></details>
+    <div class="analytics-data-note"><p>Každý pokus se řadí podle správného headingu od letadla k waypointu v okamžiku odpovědi. Barva ukazuje průměr v daném směru; velikost barevné plochy neznamená počet pokusů. Počty najdeš v detailu. Kruhy jsou orientační, nejsou stupnicí odchylky.</p><p>Úspěšnost respektuje toleranci každého pokusu. Vypršení času je chyba a nevstupuje do průměrné odchylky ani času. Zpětně se převedlo nejvýše 20 cvičení dochovaných ve staré historii; starší smazané pokusy obnovit nelze.</p></div>
+    <div class="analytics-backup"><div><h3>Záloha tvého tréninku</h3><p>Data zůstávají v tomto prohlížeči pro tento web. Jiný prohlížeč, jiná adresa nebo vymazání dat mají vlastní prázdnou historii. Exportem si výsledky uchováš i přeneseš.</p></div><div class="analytics-backup-actions"><button class="secondary" id="analytics-export">Exportovat zálohu</button><button class="secondary" id="analytics-import-button">Obnovit ze zálohy</button><input id="analytics-import" type="file" accept=".json,application/json" class="sr-only" aria-label="Vybrat zálohu statistik"></div></div>
+    <div id="analytics-import-confirm" class="analytics-notice" hidden><p id="analytics-import-preview"></p><button class="secondary" id="analytics-import-apply">Nahradit statistiky</button><button class="text-button" id="analytics-import-cancel">Zrušit</button></div>
+    <p id="analytics-file-status" role="status"></p>
+  </dialog>
+
+  <dialog id="help-dialog" class="modal"><div class="modal-heading"><span class="panel-eyebrow">BRIEFING</span><button class="icon-button close-dialog" aria-label="Zavřít nápovědu">×</button></div><h2>Odhad headingu.<br>V radarovém prostředí.</h2><p>Sever je nahoře. Ve výchozím režimu začíná letadlo uprostřed. Tvým úkolem je určit heading od letadla k zelenému waypointu. Počítáme s bezvětřím: heading se shoduje se směrem k bodu.</p><ol><li>Nastav si zvlášť <b>růžici</b>, <b>krok cílů</b> a <b>toleranci</b>.</li><li>Zadej kurz <b>000–360°</b> a stiskni <b>Enter</b>. Sever můžeš zadat jako 000 i 360.</li><li>Porovnej zelenou spojnici s červeným směrem své odpovědi. Dalším Enterem pokračuj.</li></ol><p>Volba <b>Náhodná poloha letadla</b> umístí letadlo pro každý nový cíl mimo střed růžice. Růžice i vzdálenostní kruhy pak zůstávají pevné. Správný heading vždy vede od letadla k waypointu. Mód je nezávislý na pohybu letadla a zachovává zvolený krok výchozích headingů.</p><p>Volba <b>Pohyb letadla</b> zapne radarové kroky po 2,5 s podle GS v labelu. Waypoint zůstává na místě. Růžice sleduje letadlo, pokud není zapnutá náhodná poloha. Krok cílů určuje výchozí směr; aktuální heading se při pohybu zaokrouhluje na celé stupně. Hodnotí se poloha z posledního zobrazeného radarového kroku při odeslání odpovědi. Pohyb se při pauze i rozboru zastaví.</p><p>V testu na čas ubíhá limit jen při odpovídání. Během rozboru, pauzy a po přepnutí do jiné karty se zastaví. Nezodpovězený cíl při vypršení času je chyba.</p><p>V prostředí <b>Růžice SimCity</b> letadlo startuje na jednom ze 12 vstupních bodů kruhového FIR a hledáš heading přímo k zelenému výstupnímu bodu. Mapa zůstává pevná. Pohyb lze zapnout samostatně a jeho rychlost nastavit na <b>0,25× až 20×</b>. Násobek mění posun podle GS; čas odpovědi běží normálně. Body dávají výchozí headingy po 15° (Easy vybírá násobky 30°). Při pohybu se odpověď mění po celých stupních. Kompas a jeho čísla lze stále skrýt; mapové radiály a vzdálenosti zůstávají.</p><p><b>Statistiky</b> v záhlaví otevřou dlouhodobý terč podle odchylky, úspěšnosti a času. Ukládá se každý vyhodnocený pokus v tomto prohlížeči. Výsledky můžeš filtrovat podle podmínek včetně prostředí a rychlosti, exportovat a obnovit ze zálohy.</p><div class="help-colors"><span class="cyan">□ letadlo a jeho aktuální vektor</span><span class="green">△ cílový waypoint</span></div><p class="muted small-copy">Waypointy a letová data jsou cvičné. Vektor letadla znázorňuje jeho současný směr; hledáš nový heading k waypointu.</p></dialog>
   <dialog id="results-dialog" class="modal results-modal"><div class="modal-heading"><span class="panel-eyebrow" id="results-eyebrow">DEBRIEFING</span><button class="icon-button close-dialog" aria-label="Zavřít výsledky">×</button></div><h2 id="results-title">Hotovo pro dnešek.</h2><div id="results-content"></div></dialog>
 <script>
 /* Heading math shared by the app and its Node tests. No browser dependencies. */
@@ -173,15 +268,427 @@
 
 </script>
 <script>
+/* SimCity ACS map, using the same north-up NM coordinates as the simulator. */
+(function (root) {
+  'use strict';
+  const M = root.HeadingMath || (typeof require === 'function' ? require('./engine.js') : null);
+  const CENTER = {x: 450, y: 380}, FIR_NM = 49, RADIUS = 270, SCALE = RADIUS / FIR_NM;
+  const FIXES = {
+    CAP: {x: 0, y: 0, kind: 'vor'}, ERL: {x: 0, y: 49, kind: 'vor'},
+    VOK: {x: -24.5, y: 42.435, kind: 'fix'}, GPZ: {x: -42.435, y: 24.5, kind: 'fix'},
+    KSC: {x: -49, y: 0, kind: 'vor'}, LDZ: {x: -42.435, y: -24.5, kind: 'vor'},
+    CDA: {x: -24.5, y: -42.435, kind: 'fix'}, WGM: {x: 0, y: -49, kind: 'vor'},
+    NIT: {x: 24.5, y: -42.435, kind: 'fix'}, LEG: {x: 42.435, y: -24.5, kind: 'fix'},
+    BAY: {x: 49, y: 0, kind: 'vor'}, KLF: {x: 42.435, y: 24.5, kind: 'fix'},
+    FWE: {x: 24.5, y: 42.435, kind: 'vor'}, WUR: {x: 0, y: 11, kind: 'ndb'},
+    OKC: {x: 18.5, y: 32.043, kind: 'ndb'}, MDF: {x: 17, y: 0, kind: 'ndb'},
+    HAM: {x: 0, y: -27, kind: 'ndb'}, BKD: {x: -28.579, y: -16.5, kind: 'ndb'}
+  };
+  const BOUNDARY = ['ERL', 'FWE', 'KLF', 'BAY', 'LEG', 'NIT', 'WGM', 'CDA', 'LDZ', 'KSC', 'GPZ', 'VOK'];
+  for (const name of BOUNDARY) {
+    const p = FIXES[name], r = Math.hypot(p.x, p.y);
+    p.x *= FIR_NM / r; p.y *= FIR_NM / r;
+  }
+  const MAZES = [
+    {name: 'MAZE NORTH', label: {x: -6, y: 30}, points: [[-18.917,9.616],[-9.927,16.084],[5.06,12.08],[15.076,18.548],[9.45,27.256],[1.921,22.692],[-13.272,26.54],[-25.102,17.266]]},
+    {name: 'MAZE SOUTH', label: {x: 31, y: -13}, points: [[21.648,9.427],[29.347,3.147],[22.816,-5.528],[26.516,-20.467],[20.211,-30.939],[11.279,-25.395],[15.809,-17.944],[12.126,-2.825]]}
+  ];
+  const DISTANCES = [['38',1.2,29],['11',1.2,6],['37',12,24],['12',22,37],['49',-26,15],['33',-17,-10],['16',-35,-22],['17',10,-2.5],['32',32,-2.5],['27',1.2,-16],['22',1.2,-39],['26',-13,-48]];
+  const pixel = p => ({x: CENTER.x + p.x * SCALE, y: CENTER.y - p.y * SCALE});
+  const routes = BOUNDARY.flatMap(entry => BOUNDARY.filter(exit => exit !== entry).map(exit => {
+    const aircraft = pixel(FIXES[entry]), waypoint = pixel(FIXES[exit]);
+    return {entry, exit, aircraft, waypoint, target: M.answerHeading(aircraft, waypoint),
+      inbound: M.answerHeading(aircraft, CENTER), distance: Math.hypot(waypoint.x - aircraft.x, waypoint.y - aircraft.y)};
+  }));
+  function pickRoute(step, previousHeading, rng = Math.random) {
+    if (![5, 15, 30].includes(step)) throw new RangeError('Unsupported target step');
+    const candidates = routes.filter(route => route.target % step === 0 && route.target !== previousHeading);
+    const selected = candidates[Math.min(candidates.length - 1, Math.max(0, Math.floor(rng() * candidates.length)))];
+    return {...selected, aircraft: {...selected.aircraft}, waypoint: {...selected.waypoint}};
+  }
+  function travel(position, heading, groundSpeed, seconds, multiplier = 1) {
+    const distance = groundSpeed * seconds / 3600 * multiplier * SCALE;
+    const unit = M.point(heading, 1, {x: 0, y: 0});
+    const p = {x: position.x - CENTER.x, y: position.y - CENTER.y};
+    const dot = p.x * unit.x + p.y * unit.y;
+    // Keep a half-NM margin at the far boundary, avoiding a coincident target.
+    const safeRadius = RADIUS - .5 * SCALE;
+    const discriminant = dot * dot + safeRadius * safeRadius - p.x * p.x - p.y * p.y;
+    const available = Math.max(0, -dot + Math.sqrt(Math.max(0, discriminant)));
+    const actual = Math.min(distance, available);
+    return {position: M.point(heading, actual, position), stopped: distance > available + 1e-8};
+  }
+  const api = {CENTER, FIR_NM, RADIUS, SCALE, FIXES, BOUNDARY, MAZES, DISTANCES, pixel, routes, pickRoute, travel};
+  root.HeadingSector = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* Compact lifetime aggregates. No browser dependencies or session-count limit. */
+(function (root) {
+  'use strict';
+  const M = root.HeadingMath || (typeof require === 'function' ? require('./engine.js') : null);
+  // Each heading stores [attempts, answered, hits, absolute error, seconds, signed error].
+  const emptyBin = () => [0, 0, 0, 0, 0, 0];
+  const empty = () => ({version: 1, migrated: false, firstAt: null, lastAt: null, profiles: []});
+  function config(raw) {
+    if (!raw || ![0, 30, 90].includes(raw.rose) || ![5, 15, 30].includes(raw.step) ||
+        !Number.isInteger(raw.tolerance) || raw.tolerance < 0 || raw.tolerance > 15 ||
+        !['practice', 'timed'].includes(raw.mode) || ![60, 120, 180].includes(raw.duration) ||
+        ['showDegrees', 'moving', 'randomPosition'].some(key => typeof raw[key] !== 'boolean')) {
+      throw new Error('Neplatné nastavení ve statistice.');
+    }
+    if ((raw.scene !== undefined && !['classic', 'simcity'].includes(raw.scene)) ||
+        (raw.motionSpeed !== undefined && ![.25, .5, 1, 2, 5, 10, 20].includes(raw.motionSpeed))) {
+      throw new Error('Neplatné prostředí nebo rychlost ve statistice.');
+    }
+    const scene = raw.scene || 'classic';
+    return {rose: raw.rose, showDegrees: raw.showDegrees, moving: raw.moving,
+      randomPosition: scene === 'simcity' ? false : raw.randomPosition, step: raw.step, tolerance: raw.tolerance,
+      mode: raw.mode, duration: raw.mode === 'timed' ? raw.duration : 120,
+      scene, motionSpeed: raw.moving ? raw.motionSpeed ?? 1 : 1};
+  }
+  const key = raw => JSON.stringify(config(raw));
+  const validDate = date => typeof date === 'string' && Number.isFinite(Date.parse(date));
+  function add(state, record, rawConfig, at = new Date().toISOString()) {
+    const cfg = config(rawConfig);
+    if (!record || !Number.isInteger(record.target) || record.target < 0 || record.target >= 360 ||
+        !(record.answer === null || (Number.isInteger(record.answer) && record.answer >= 0 && record.answer < 360)) ||
+        !Number.isFinite(record.seconds) || record.seconds < 0 || !validDate(at)) {
+      throw new Error('Neplatná odpověď ve statistice.');
+    }
+    const profileKey = key(cfg);
+    let profile = state.profiles.find(item => key(item.config) === profileKey);
+    if (!profile) { profile = {config: cfg, bins: {}}; state.profiles.push(profile); }
+    const bin = profile.bins[record.target] || (profile.bins[record.target] = emptyBin());
+    const result = M.assess(record.answer, record.target, cfg.tolerance);
+    bin[0]++;
+    if (record.answer !== null) {
+      bin[1]++; bin[2] += Number(result.hit); bin[3] += result.error;
+      bin[4] += record.seconds; bin[5] += result.delta;
+    }
+    const date = new Date(at).toISOString();
+    if (!state.firstAt || date < state.firstAt) state.firstAt = date;
+    if (!state.lastAt || date > state.lastAt) state.lastAt = date;
+    return state;
+  }
+  function migrate(state, sessions) {
+    if (state.migrated) return state;
+    for (const session of sessions) {
+      for (const record of session.records) add(state, record, session.config, session.date);
+    }
+    state.migrated = true;
+    return state;
+  }
+  function validate(raw) {
+    if (!raw || raw.version !== 1 || typeof raw.migrated !== 'boolean' || !Array.isArray(raw.profiles)) {
+      throw new Error('Neznámý formát dlouhodobých statistik.');
+    }
+    const state = empty();
+    state.migrated = raw.migrated;
+    const seen = new Set();
+    let attempts = 0;
+    for (const source of raw.profiles) {
+      const cfg = config(source.config), profileKey = key(cfg);
+      if (seen.has(profileKey) || !source.bins || typeof source.bins !== 'object' || Array.isArray(source.bins)) {
+        throw new Error('Poškozené směrové statistiky.');
+      }
+      seen.add(profileKey);
+      const profile = {config: cfg, bins: {}};
+      for (const [heading, value] of Object.entries(source.bins)) {
+        const n = Number(heading);
+        if (!Number.isInteger(n) || n < 0 || n >= 360 || String(n) !== heading ||
+            !Array.isArray(value) || value.length !== 6 || !value.every(Number.isFinite)) {
+          throw new Error('Neplatný heading nebo součet ve statistice.');
+        }
+        const [total, answered, hits, error, seconds, bias] = value;
+        if (![total, answered, hits].every(Number.isSafeInteger) || total < 1 || answered < 0 || answered > total ||
+            hits < 0 || hits > answered || error < 0 || error > 180 * answered || seconds < 0 ||
+            Math.abs(bias) > error + 1e-7 || (!answered && (seconds !== 0 || error !== 0 || bias !== 0))) {
+          throw new Error('Nesouhlasí počty a součty ve statistice.');
+        }
+        profile.bins[heading] = value.slice();
+        attempts += total;
+      }
+      state.profiles.push(profile);
+    }
+    if (!Number.isSafeInteger(attempts) || (attempts && (!validDate(raw.firstAt) || !validDate(raw.lastAt) ||
+        Date.parse(raw.firstAt) > Date.parse(raw.lastAt))) || (!attempts && (raw.firstAt !== null || raw.lastAt !== null))) {
+      throw new Error('Neplatné období statistiky.');
+    }
+    if (attempts) { state.firstAt = new Date(raw.firstAt).toISOString(); state.lastAt = new Date(raw.lastAt).toISOString(); }
+    return state;
+  }
+  function summarize(bin) {
+    const [total, answered, hits, error, seconds, bias] = bin;
+    return {total, answered, hits, timeouts: total - answered,
+      accuracy: total ? 100 * hits / total : null,
+      meanError: answered ? error / answered : null,
+      meanTime: answered ? seconds / answered : null,
+      bias: answered ? bias / answered : null};
+  }
+  function aggregate(state, profileKey = 'all', sectorSize = 30) {
+    if (![30, 90].includes(sectorSize)) throw new Error('Unsupported sector size');
+    const bins = Array.from({length: 360 / sectorSize}, emptyBin), total = emptyBin();
+    for (const profile of state.profiles) {
+      if (profileKey !== 'all' && key(profile.config) !== profileKey) continue;
+      for (const [heading, bin] of Object.entries(profile.bins)) {
+        for (let i = 0; i < 6; i++) { bins[Math.floor(Number(heading) / sectorSize)][i] += bin[i]; total[i] += bin[i]; }
+      }
+    }
+    return {summary: summarize(total), sectors: bins.map((bin, index) => ({
+      start: index * sectorSize, end: (index + 1) * sectorSize - 1, ...summarize(bin)
+    }))};
+  }
+  function ranking(sectors, metric) {
+    const eligible = sectors.filter(sector => (metric === 'accuracy' ? sector.total : sector.answered) >= 5 && sector[metric] !== null);
+    if (eligible.length < 2) return null;
+    const ordered = eligible.slice().sort((a, b) => a[metric] - b[metric]);
+    if (Math.abs(ordered[0][metric] - ordered[ordered.length - 1][metric]) < .001) return null;
+    return metric === 'accuracy' ? {best: ordered.at(-1), worst: ordered[0]} : {best: ordered[0], worst: ordered.at(-1)};
+  }
+  const api = {empty, key, add, migrate, validate, aggregate, ranking};
+  root.HeadingAnalytics = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* Lifetime statistics view and local persistence; independent of radar gameplay. */
+(() => {
+  'use strict';
+  const S = window.HeadingAnalytics, M = window.HeadingMath;
+  const STORAGE = 'heading-lab.analytics.v1';
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const number = (value, places = 1) => value === null ? '—' : value.toLocaleString('cs-CZ', {minimumFractionDigits: places, maximumFractionDigits: places});
+  const int = value => number(value, 0);
+  const esc = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+  const sectorName = sector => `${String(sector.start).padStart(3, '0')}–${String(sector.end).padStart(3, '0')}°`;
+  const names = {meanError: 'Průměrná odchylka', accuracy: 'Úspěšnost', meanTime: 'Průměrný čas'};
+  function valueText(sector, metric) {
+    return `${number(sector[metric], metric === 'accuracy' ? 0 : 1)}${metric === 'accuracy' ? ' %' : metric === 'meanTime' ? ' s' : '°'}`;
+  }
+  function configName(cfg) {
+    return `${cfg.scene === 'simcity' ? 'SimCity · ' : ''}${cfg.rose ? 'Růžice ' + cfg.rose + '°' + (cfg.showDegrees ? ' s čísly' : ' bez čísel') : 'Bez růžice'} · krok ${cfg.step}° · ±${cfg.tolerance}° · ${cfg.moving ? 'pohyb ' + (cfg.motionSpeed ?? 1).toLocaleString('cs-CZ') + '×' : 'statické'} · ${cfg.scene === 'simcity' ? 'vstup/výstup' : cfg.randomPosition ? 'náhodná poloha' : 'střed'} · ${cfg.mode === 'timed' ? 'test ' + cfg.duration + ' s' : 'trénink'}`;
+  }
+  function svg(name, attributes = {}, text) {
+    const node = document.createElementNS(NS, name);
+    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  const center = {x: 255, y: 255};
+  const polar = (angle, radius) => M.point(angle, radius, center);
+  function wedge(start, end) {
+    const a = polar(start, 201), b = polar(end, 201), c = polar(end, 59), d = polar(start, 59);
+    return `M${a.x} ${a.y} A201 201 0 0 1 ${b.x} ${b.y} L${c.x} ${c.y} A59 59 0 0 0 ${d.x} ${d.y} Z`;
+  }
+  function heat(value, metric) {
+    if (value === null) return null;
+    const severity = Math.min(1, Math.max(0, metric === 'accuracy' ? 1 - value / 100 : metric === 'meanTime' ? (value - 3) / 9 : value / 15));
+    const from = severity < .5 ? [145, 207, 135] : [225, 190, 110];
+    const to = severity < .5 ? [225, 190, 110] : [244, 115, 119];
+    const ratio = severity < .5 ? severity * 2 : (severity - .5) * 2;
+    return {severity, color: `rgb(${from.map((v, i) => Math.round(v + (to[i] - v) * ratio)).join(',')})`};
+  }
+
+  window.HeadingAnalyticsUI = {
+    create({history, getConfig}) {
+      let state = S.empty(), persistent = true, damaged = false, selected = null, pendingImport = null;
+      try {
+        const raw = localStorage.getItem(STORAGE);
+        if (raw !== null) state = S.validate(JSON.parse(raw));
+      } catch { persistent = false; damaged = true; }
+      const needsMigration = !state.migrated;
+      S.migrate(state, history);
+      function save() {
+        if (!persistent) return false;
+        try { localStorage.setItem(STORAGE, JSON.stringify(state)); return true; }
+        catch { persistent = false; return false; }
+      }
+      if (needsMigration) save();
+      function storageNotice() {
+        $('analytics-storage-note').hidden = persistent;
+        $('analytics-storage-note').textContent = damaged
+          ? 'Uložené statistiky se nepodařilo načíst. Původní data nepřepisujeme; tento přehled je dočasný. Exportuj zálohu, než stránku zavřeš.'
+          : 'Prohlížeč teď nedovoluje ukládání statistik. Nové výsledky jsou jen v tomto okně; před zavřením si exportuj zálohu.';
+        $('analytics-button').classList.toggle('storage-warning', !persistent);
+        $('analytics-button').title = persistent ? 'Dlouhodobá mapa silných a slabých směrů' : 'Statistiky se nyní neukládají. Otevři přehled a exportuj zálohu.';
+      }
+      function selectionKey() {
+        const value = $('analytics-profile').value;
+        return value === 'current' ? S.key(getConfig()) : value === 'all' ? 'all' : value.slice(8);
+      }
+      function profiles() {
+        const select = $('analytics-profile'), previous = select.value || 'all';
+        select.replaceChildren(new Option('Všechna nastavení', 'all'), new Option('Aktuální nastavení hry', 'current'));
+        const group = document.createElement('optgroup'); group.label = 'Uložená nastavení';
+        state.profiles.forEach(profile => group.append(new Option(configName(profile.config), 'profile:' + S.key(profile.config))));
+        if (group.children.length) select.append(group);
+        select.value = Array.from(select.options).some(option => option.value === previous) ? previous : 'all';
+      }
+      function metrics(summary) {
+        $('analytics-summary').innerHTML = [
+          ['CELKEM CÍLŮ', int(summary.total), `${int(summary.hits)} zásahů`],
+          ['ÚSPĚŠNOST', valueText(summary, 'accuracy'), 's původní tolerancí'],
+          ['PRŮM. ODCHYLKA', valueText(summary, 'meanError'), 'absolutní chyba'],
+          ['PRŮM. ČAS', valueText(summary, 'meanTime'), 'aktivní odpovídání']
+        ].map(([label, value, note]) => `<div class="analytics-metric"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`).join('');
+      }
+      function detail(sector) {
+        const samples = $('analytics-metric').value === 'accuracy' ? sector.total : sector.answered;
+        $('analytics-detail-title').textContent = sectorName(sector);
+        $('analytics-detail').innerHTML = sector.total ? `<p class="analytics-sample-count">${int(sector.total)} cílů · ${int(sector.answered)} zadaných odpovědí</p>
+          <dl><div><dt>Úspěšnost</dt><dd>${valueText(sector, 'accuracy')}</dd></div><div><dt>Prům. odchylka</dt><dd>${valueText(sector, 'meanError')}</dd></div><div><dt>Prům. čas</dt><dd>${valueText(sector, 'meanTime')}</dd></div><div><dt>Bez odpovědi</dt><dd>${int(sector.timeouts)}</dd></div></dl>
+          <p>${sector.bias === null ? 'Zatím bez zadané odpovědi.' : Math.abs(sector.bias) < .05 ? 'Průměrná podepsaná odchylka je přibližně nulová.' : `Průměrná podepsaná odchylka: <b>${number(Math.abs(sector.bias))}° ${sector.bias > 0 ? 'vpravo' : 'vlevo'}</b>.`}</p>
+          ${samples < 5 ? '<p class="analytics-low-sample">Málo dat pro zvolenou metriku: tento směr ber zatím orientačně.</p>' : ''}` : '<p>V tomto směru zatím nemáš žádný pokus. Šedá plocha znamená chybějící data.</p>';
+      }
+      function chart(data, metric, size) {
+        const node = $('analytics-target'); node.replaceChildren();
+        const title = svg('title', {id: 'analytics-chart-title'}, `Mapa headingů: ${names[metric].toLowerCase()}. Klikni na sektor pro podrobnosti.`);
+        node.append(title);
+        const defs = svg('defs'), filter = svg('filter', {id: 'analytics-blur', x: '-100%', y: '-100%', width: '300%', height: '300%'});
+        filter.append(svg('feGaussianBlur', {stdDeviation: 16})); defs.append(filter); node.append(defs);
+        node.append(svg('circle', {cx: 255, cy: 255, r: 201, fill: '#12212a', stroke: '#40545e'}));
+        for (const sector of data.sectors) {
+          const color = heat(sector[metric], metric), active = selected === sector.start;
+          const group = svg('g', {class: 'analytics-sector', role: 'button', tabindex: '0', 'aria-pressed': active,
+            'aria-label': `${sectorName(sector)}, ${sector.total} cílů, ${names[metric]} ${valueText(sector, metric)}`});
+          group.append(svg('path', {d: wedge(sector.start + .6, sector.end + .4),
+            fill: color ? color.color : '#45545f', 'fill-opacity': color ? .24 + color.severity * .15 : .15,
+            stroke: active ? '#e5f3f5' : '#40525e', 'stroke-width': active ? 2.5 : .6,
+            'stroke-dasharray': sector.total ? '' : '3 4'}));
+          if (color) {
+            const point = polar(sector.start + size / 2, 143);
+            group.append(svg('circle', {cx: point.x, cy: point.y, r: size === 90 ? 48 : 25,
+              fill: color.color, opacity: .3 + color.severity * .28, filter: 'url(#analytics-blur)', 'pointer-events': 'none'}));
+          }
+          const choose = () => { selected = sector.start; render(); };
+          group.addEventListener('click', choose);
+          group.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault(); choose();
+              Array.from(node.querySelectorAll('.analytics-sector'))[sector.start / size].focus();
+            }
+          });
+          node.append(group);
+        }
+        const guides = svg('g', {'pointer-events': 'none', fill: 'none', stroke: '#aec4cf', opacity: .17});
+        for (const r of [95, 131, 167, 201]) guides.append(svg('circle', {cx: 255, cy: 255, r}));
+        for (let heading = 0; heading < 360; heading += 90) {
+          const a = polar(heading, 59), b = polar(heading, 201);
+          guides.append(svg('line', {x1: a.x, y1: a.y, x2: b.x, y2: b.y}));
+        }
+        node.append(guides);
+        for (let heading = 0; heading < 360; heading += 5) {
+          const a = polar(heading, 208), b = polar(heading, heading % 30 ? 212 : 220);
+          node.append(svg('line', {x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: '#718a99', opacity: heading % 30 ? .35 : .8}));
+          if (heading % 30 === 0) {
+            const p = polar(heading, 239);
+            node.append(svg('text', {x: p.x, y: p.y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: heading % 90 ? '#8fa7b4' : '#e1ebee', 'font-size': 14, 'font-family': 'Consolas, monospace'}, M.format(heading) + '°'));
+          }
+        }
+        node.append(svg('circle', {cx: 255, cy: 255, r: 57, fill: '#192934', stroke: '#4b626e'}));
+        node.append(svg('text', {x: 255, y: 249, 'text-anchor': 'middle', fill: '#e5edf0', 'font-size': 22, 'font-family': 'Consolas, monospace'}, valueText(data.summary, metric)));
+        node.append(svg('text', {x: 255, y: 273, 'text-anchor': 'middle', fill: '#91a9b5', 'font-size': 10, 'font-family': 'Consolas, monospace'}, 'CELÝ VÝBĚR'));
+      }
+      function render() {
+        const size = Number($('analytics-sector-size').value), metric = $('analytics-metric').value;
+        const data = S.aggregate(state, selectionKey(), size);
+        const date = state.firstAt ? new Date(state.firstAt).toLocaleDateString('cs-CZ') : null;
+        $('analytics-period').textContent = date ? `Za celou dobu · od ${date} · ${state.profiles.length} nastavení` : 'Za celou dobu · na tomto zařízení';
+        $('analytics-filter-note').textContent = selectionKey() === 'all' ? 'Souhrn všech nastavení. Pro srovnání stejné obtížnosti vyber konkrétní nastavení.' : 'Vybraná kombinace prostředí, růžice, čísel, kroku, tolerance, pohybu i jeho rychlosti, polohy a režimu.';
+        metrics(data.summary);
+        if (selected === null || !data.sectors.some(sector => sector.start === selected)) {
+          selected = (data.sectors.find(sector => sector.total) || data.sectors[0]).start;
+        }
+        chart(data, metric, size); detail(data.sectors.find(sector => sector.start === selected));
+        $('analytics-empty').hidden = data.summary.total > 0;
+        $('analytics-scale').textContent = metric === 'meanError' ? '0° · přesně' : metric === 'accuracy' ? '100 % · zásahy' : '≤ 3 s · rychle';
+        $('analytics-scale-end').textContent = metric === 'meanError' ? '≥ 15° · odchylka' : metric === 'accuracy' ? '0 % · zásahy' : '≥ 12 s · pomaleji';
+        const ranked = S.ranking(data.sectors, metric);
+        $('analytics-insights').innerHTML = ranked ? [
+          ['Silný směr', ranked.best, 'strong'], ['Prostor pro zlepšení', ranked.worst, 'weak']
+        ].map(([label, sector, css]) => `<button class="analytics-insight ${css}" data-sector="${sector.start}"><span>${label}</span><strong>${sectorName(sector)}</strong><small>${names[metric]} ${valueText(sector, metric)} · ${int(sector.total)} cílů</small></button>`).join('')
+          : '<p class="analytics-ranking-note">Silný a slabý směr označíme, až budou alespoň dva sektory s 5 a více relevantními pokusy a rozdílným výsledkem. U odchylky a času počítáme zadané odpovědi.</p>';
+        $('analytics-table-body').innerHTML = data.sectors.map(sector => `<tr class="${selected === sector.start ? 'selected' : ''}"><th scope="row"><button class="text-button" data-sector="${sector.start}" aria-pressed="${selected === sector.start}">${sectorName(sector)}</button></th><td>${int(sector.total)}</td><td>${valueText(sector, 'accuracy')}</td><td>${valueText(sector, 'meanError')}</td><td>${valueText(sector, 'meanTime')}</td></tr>`).join('');
+        $('analytics-dialog').querySelectorAll('[data-sector]').forEach(button => button.addEventListener('click', () => {
+          selected = Number(button.dataset.sector); render();
+          // Keep the selected table/card control focusable after a redraw.
+          $('analytics-dialog').querySelector(`[data-sector="${selected}"]`)?.focus({preventScroll: true});
+        }));
+        storageNotice();
+      }
+      function open() {
+        profiles(); render(); $('analytics-dialog').showModal();
+      }
+      function record(result, cfg) {
+        // Read a newer saved state first when another tab has played in the meantime.
+        if (persistent) {
+          try {
+            const raw = localStorage.getItem(STORAGE);
+            if (raw !== null) state = S.validate(JSON.parse(raw));
+          } catch { persistent = false; damaged = true; }
+        }
+        S.add(state, result, cfg); save(); storageNotice();
+      }
+      $('analytics-metric').addEventListener('change', render);
+      $('analytics-profile').addEventListener('change', () => { selected = null; render(); });
+      $('analytics-sector-size').addEventListener('change', () => { selected = null; render(); });
+      $('analytics-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({app: 'heading-lab', type: 'analytics', version: 1,
+          exportedAt: new Date().toISOString(), data: state}, null, 2)], {type: 'application/json'});
+        const url = URL.createObjectURL(blob), anchor = document.createElement('a');
+        anchor.href = url; anchor.download = `heading-lab-statistiky-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        $('analytics-file-status').textContent = 'Záloha je připravená ke stažení. Obsahuje všechna nastavení, i při zapnutém filtru.';
+      });
+      $('analytics-import-button').addEventListener('click', () => $('analytics-import').click());
+      $('analytics-import').addEventListener('change', async event => {
+        const file = event.target.files[0]; event.target.value = ''; pendingImport = null;
+        $('analytics-import-confirm').hidden = true;
+        if (!file) return;
+        try {
+          if (file.size > 10 * 1024 * 1024) throw new Error('Záloha je příliš velká (limit 10 MB).');
+          const raw = JSON.parse(await file.text());
+          if (raw.app !== 'heading-lab' || raw.type !== 'analytics' || raw.version !== 1) throw new Error('Tohle není podporovaná záloha Heading Lab.');
+          pendingImport = S.validate(raw.data); pendingImport.migrated = true;
+          const count = S.aggregate(pendingImport).summary.total;
+          $('analytics-import-preview').textContent = `Záloha obsahuje ${int(count)} cílů. Obnova nahradí všechny dlouhodobé statistiky, včetně výsledků mimo aktuální filtr. Historie cvičení zůstane. Zálohy se nesčítají, aby nevznikaly duplicity.`;
+          $('analytics-import-confirm').hidden = false;
+          $('analytics-file-status').textContent = '';
+        } catch (error) { $('analytics-file-status').textContent = 'Zálohu nelze načíst: ' + error.message; }
+      });
+      $('analytics-import-cancel').addEventListener('click', () => { pendingImport = null; $('analytics-import-confirm').hidden = true; });
+      $('analytics-import-apply').addEventListener('click', () => {
+        if (!pendingImport) return;
+        try { localStorage.setItem(STORAGE, JSON.stringify(pendingImport)); }
+        catch { $('analytics-file-status').textContent = 'Obnova se neuložila. Stávající statistiky zůstaly zachované.'; return; }
+        state = pendingImport; pendingImport = null; persistent = true; damaged = false; selected = null;
+        $('analytics-import-confirm').hidden = true; profiles(); render();
+        $('analytics-file-status').textContent = 'Dlouhodobé statistiky byly obnoveny ze zálohy.';
+      });
+      storageNotice();
+      return {open, record};
+    }
+  };
+})();
+
+</script>
+<script>
 /* Heading Lab: buildless, browser-local training. */
 (() => {
   'use strict';
   const M = window.HeadingMath;
+  const SECTOR = window.HeadingSector;
   const $ = id => document.getElementById(id);
   const NS = 'http://www.w3.org/2000/svg';
   const COLORS = {green: '#b5db8b', cyan: '#95d8e0', red: '#fb8f91', muted: '#9bb0bd'};
   const CENTER = {x: 450, y: 380};
-  const DEFAULT = {rose: 90, showDegrees: false, moving: false, randomPosition: false, step: 15, tolerance: 5, mode: 'practice', duration: 120};
+  const DEFAULT = {rose: 90, showDegrees: false, moving: false, randomPosition: false, scene: 'classic', motionSpeed: 1, step: 15, tolerance: 5, mode: 'practice', duration: 120};
+  const MOTION_SPEEDS = [.25, .5, 1, 2, 5, 10, 20];
   const RADAR_INTERVAL = 2.5;
   const UNITS_PER_NM = 25;
   const STORAGE_SETTINGS = 'heading-lab.settings.v1';
@@ -210,6 +717,8 @@
       showDegrees: typeof source.showDegrees === 'boolean' ? source.showDegrees : fallbackShowDegrees,
       moving: source.moving === true,
       randomPosition: source.randomPosition === true,
+      scene: source.scene === 'simcity' ? 'simcity' : 'classic',
+      motionSpeed: MOTION_SPEEDS.includes(source.motionSpeed) ? source.motionSpeed : 1,
       step: [5, 15, 30].includes(source.step) ? source.step : DEFAULT.step,
       tolerance: Number.isInteger(source.tolerance) && source.tolerance >= 0 && source.tolerance <= 15 ? source.tolerance : DEFAULT.tolerance,
       mode: source.mode === 'timed' ? 'timed' : 'practice',
@@ -235,6 +744,8 @@
   let target = 315;
   let radius = 245;
   let fixIndex = 0;
+  let sectorRoute = null;
+  let motionStopped = false;
   let aircraft = {...AIRCRAFT[0], heading: 90};
   let aircraftPosition = {...CENTER};
   let waypointPosition = M.point(target, radius);
@@ -246,9 +757,14 @@
   let expired = false;
   let latestResult = null;
   let sessionDate = null;
+  const analytics = window.HeadingAnalyticsUI.create({history, getConfig: () => settings});
 
   const isActive = () => phase === 'aim' || phase === 'review';
   const currentConfig = () => isActive() ? activeConfig : settings;
+  const inSector = () => currentConfig().scene === 'simcity';
+  const destinationName = () => inSector() && sectorRoute ? sectorRoute.exit : FIXES[fixIndex];
+  const roseOrigin = () => inSector() || currentConfig().randomPosition ? CENTER : aircraftPosition;
+  const speedText = value => value.toLocaleString('cs-CZ') + '×';
   const decimal = value => value === null ? '—' : value.toLocaleString('cs-CZ', {minimumFractionDigits: 1, maximumFractionDigits: 1});
   const countText = value => `${value} ${value === 1 ? 'cíl' : value >= 2 && value <= 4 ? 'cíle' : 'cílů'}`;
   const escapeText = text => String(text).replace(/[&<>"']/g, character => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[character]));
@@ -267,7 +783,7 @@
   }
   function renderRose() {
     const parent = $('rose');
-    const origin = currentConfig().randomPosition ? CENTER : aircraftPosition;
+    const origin = roseOrigin();
     parent.setAttribute('transform', `translate(${origin.x - CENTER.x} ${origin.y - CENTER.y})`);
     parent.replaceChildren();
     const step = currentConfig().rose;
@@ -279,12 +795,41 @@
       if (currentConfig().showDegrees) label(parent, M.point(heading, 331), M.format(heading), {fill: cardinal ? '#bbcbd4' : '#8da3b0', 'font-size': cardinal ? 21 : 18});
     }
   }
+  function renderSector() {
+    const parent = $('sector-map'); parent.replaceChildren();
+    if (!inSector()) return;
+    parent.append(svgElement('circle', {cx: CENTER.x, cy: CENTER.y, r: SECTOR.RADIUS, fill: 'none', stroke: '#71909f', 'stroke-width': 1.4, 'stroke-dasharray': '5 6'}));
+    SECTOR.BOUNDARY.forEach(name => line(parent, CENTER, SECTOR.pixel(SECTOR.FIXES[name]), {stroke: '#3e545f', 'stroke-width': 1.1, 'stroke-dasharray': '12 19'}));
+    SECTOR.MAZES.forEach(maze => {
+      const points = maze.points.map(([x, y]) => SECTOR.pixel({x, y}));
+      parent.append(svgElement('polygon', {points: points.map(p => `${p.x},${p.y}`).join(' '), fill: 'none', stroke: '#456552', 'stroke-width': 1.4, opacity: .7}));
+      label(parent, SECTOR.pixel(maze.label), maze.name, {fill: '#668572', 'font-size': 11});
+    });
+    SECTOR.DISTANCES.forEach(([text, x, y]) => label(parent, SECTOR.pixel({x, y}), text, {fill: '#5e7784', 'font-size': 13}));
+    Object.entries(SECTOR.FIXES).forEach(([name, fix]) => {
+      if (sectorRoute && name === sectorRoute.exit) return;
+      const p = SECTOR.pixel(fix), entry = sectorRoute && name === sectorRoute.entry;
+      const color = entry ? COLORS.cyan : name === 'CAP' ? '#bbd0d9' : '#8ca1ab';
+      if (entry) parent.append(svgElement('circle', {cx: p.x, cy: p.y, r: 13, fill: 'none', stroke: color, opacity: .7, 'stroke-dasharray': '3 3'}));
+      if (fix.kind === 'fix') parent.append(svgElement('path', {d: `M${p.x} ${p.y - 5} l4.5 8 h-9 Z`, fill: color}));
+      else if (fix.kind === 'vor') {
+        parent.append(svgElement('rect', {x: p.x - 4, y: p.y - 4, width: 8, height: 8, fill: 'none', stroke: color}));
+        parent.append(svgElement('circle', {cx: p.x, cy: p.y, r: 1.5, fill: color}));
+      } else parent.append(svgElement('circle', {cx: p.x, cy: p.y, r: 4, fill: 'none', stroke: color, 'stroke-dasharray': '1 2'}));
+      const flip = ['KSC', 'GPZ', 'LDZ', 'VOK', 'CDA'].includes(name);
+      label(parent, {x: p.x + (flip ? -12 : 12), y: p.y + 2}, name, {fill: color, 'text-anchor': flip ? 'end' : 'start', 'font-size': name === 'CAP' ? 18 : 15, stroke: '#19252e', 'stroke-width': 4, 'paint-order': 'stroke fill'});
+    });
+    label(parent, {x: CENTER.x, y: CENTER.y + SECTOR.RADIUS + 22}, 'FIR · 49 NM', {fill: '#8ba8b5', 'font-size': 13});
+    line(parent, {x: 100, y: 692}, {x: 100 + 10 * SECTOR.SCALE, y: 692}, {stroke: '#78909d', 'stroke-width': 2});
+    for (const x of [100, 100 + 10 * SECTOR.SCALE]) line(parent, {x, y: 687}, {x, y: 697}, {stroke: '#78909d'});
+    label(parent, {x: 100, y: 675}, '10 NM', {fill: '#8ca1ab', 'font-size': 13, 'text-anchor': 'start'});
+  }
   function renderAircraft() {
     const parent = $('aircraft');
     parent.replaceChildren();
     const p = waypointPosition;
-    const side = p.x >= aircraftPosition.x ? -1 : 1;
-    const vertical = p.y >= aircraftPosition.y ? -1 : 1;
+    const side = inSector() && Math.abs(aircraftPosition.x - CENTER.x) > 90 ? (aircraftPosition.x > CENTER.x ? -1 : 1) : p.x >= aircraftPosition.x ? -1 : 1;
+    const vertical = inSector() ? (aircraftPosition.y < CENTER.y ? 1 : -1) : p.y >= aircraftPosition.y ? -1 : 1;
     const anchor = side === 1 ? 'start' : 'end';
     const labelX = aircraftPosition.x + side * 54;
     const labelY = aircraftPosition.y + vertical * 58;
@@ -302,6 +847,9 @@
     label(parent, {x: labelX, y: labelY}, aircraft.call, {fill: COLORS.cyan, 'text-anchor': anchor, 'font-size': 20});
     label(parent, {x: labelX, y: labelY + 24}, `${aircraft.level}  ${aircraft.speed}`, {fill: COLORS.cyan, 'text-anchor': anchor, 'font-size': 17});
     label(parent, {x: labelX, y: labelY + 47}, `${aircraft.type}  H${M.format(aircraft.heading)}`, {fill: '#779ba7', 'text-anchor': anchor, 'font-size': 14});
+    if (inSector()) parent.querySelectorAll('text').forEach(text => {
+      text.setAttribute('stroke', '#19252e'); text.setAttribute('stroke-width', '4'); text.setAttribute('paint-order', 'stroke fill');
+    });
   }
   function renderWaypoint() {
     const parent = $('waypoint');
@@ -309,7 +857,7 @@
     parent.replaceChildren();
     parent.append(svgElement('path', {d: `M${p.x} ${p.y - 9} l8 14 h-16 Z`, fill: '#19252e', stroke: COLORS.green, 'stroke-width': 1.8}));
     const right = p.x < 700;
-    label(parent, {x: p.x + (right ? 16 : -16), y: p.y - 1}, FIXES[fixIndex], {fill: COLORS.green, 'text-anchor': right ? 'start' : 'end', 'font-size': 20});
+    label(parent, {x: p.x + (right ? 16 : -16), y: p.y - 1}, destinationName(), {fill: COLORS.green, 'text-anchor': right ? 'start' : 'end', 'font-size': 20, stroke: '#19252e', 'stroke-width': 4, 'paint-order': 'stroke fill'});
   }
   function renderSolution() {
     const parent = $('solution');
@@ -340,11 +888,16 @@
     $('user-legend').innerHTML = `<i class="user-line"></i>${result.error === 0 ? 'Tvůj heading · shodný' : 'Tvůj heading'}`;
   }
   function renderRadar() {
-    renderRose(); renderSolution(); renderWaypoint(); renderAircraft();
+    renderSector(); renderRose(); renderSolution(); renderWaypoint(); renderAircraft();
     const cfg = currentConfig();
-    const origin = cfg.randomPosition ? CENTER : aircraftPosition;
+    const origin = roseOrigin();
     $('range-rings').setAttribute('transform', `translate(${origin.x - CENTER.x} ${origin.y - CENTER.y})`);
+    $('range-rings').style.display = inSector() ? 'none' : '';
     $('motion-indicator').hidden = !cfg.moving;
+    $('motion-indicator').textContent = motionStopped ? 'POHYB ZASTAVEN U HRANICE FIR' : `RADAR 2,5 S · POHYB ${speedText(cfg.motionSpeed)}${inSector() ? '' : ' · VNĚJŠÍ KRUH 10 NM'}`;
+    $('scene-label').textContent = inSector() ? 'SIMCITY' : 'TRAINING';
+    $('scope-route').hidden = !inSector() || !sectorRoute;
+    if (inSector() && sectorRoute) $('scope-route').innerHTML = `<span>VSTUP <b>${sectorRoute.entry}</b></span><span>VÝSTUP <b>${sectorRoute.exit}</b></span>`;
     // Only expand the viewport when needed, keeping the whole moving rose visible.
     const extent = cfg.rose ? 355 : 270;
     const left = Math.min(0, origin.x - extent, aircraftPosition.x - 210, waypointPosition.x - 100);
@@ -353,7 +906,7 @@
     const bottom = Math.max(760, origin.y + extent, aircraftPosition.y + 130, waypointPosition.y + 40);
     $('radar').setAttribute('viewBox', `${left} ${top} ${right - left} ${bottom - top}`);
     $('config-rose').textContent = cfg.rose ? `RŮŽICE ${cfg.rose}°` : 'BEZ RŮŽICE';
-    $('config-step').textContent = `CÍLE PO ${cfg.step}°`;
+    $('config-step').textContent = inSector() ? `SIMCITY · KROK ${cfg.step}°` : `CÍLE PO ${cfg.step}°`;
     $('config-tolerance').textContent = `TOLERANCE ±${cfg.tolerance}°`;
   }
 
@@ -365,6 +918,11 @@
     $('rose-numbers').checked = settings.showDegrees;
     $('moving-aircraft').checked = settings.moving;
     $('random-position').checked = settings.randomPosition;
+    $('random-position').disabled = settings.scene === 'simcity';
+    $('random-position-note').textContent = settings.scene === 'simcity' ? 'V módu růžice určuje start vstupní bod.' : 'Letadlo začíná mimo střed, růžice zůstává na místě.';
+    $('motion-speed').value = String(settings.motionSpeed);
+    $('motion-speed').disabled = !settings.moving;
+    $('scene-note').hidden = settings.scene !== 'simcity';
     $('tolerance').value = settings.tolerance;
     $('tolerance-output').textContent = `±${settings.tolerance}°`;
     $('duration').value = settings.duration;
@@ -406,8 +964,8 @@
     const review = phase === 'review';
     $('phase-badge').textContent = paused ? 'PAUZA' : phase === 'aim' ? 'ODHAD HEADINGU' : review ? 'ROZBOR' : phase === 'finished' ? 'DOKONČENO' : 'PŘIPRAVENO';
     $('round-label').textContent = active ? `CÍL ${review ? records.length : records.length + 1} / ${activeConfig.mode === 'practice' ? 'TRÉNINK' : 'TEST'}` : phase === 'finished' ? 'DOKONČENÉ CVIČENÍ' : 'TVÉ CVIČENÍ';
-    $('task-title').textContent = active ? `${aircraft.call} → ${FIXES[fixIndex]}` : phase === 'finished' ? 'Další cvičení?' : 'Každý stupeň se počítá.';
-    $('task-copy').innerHTML = active ? review ? 'Porovnej oba směry. Pokračuj, až si odpověď projdeš.' : `Jaký heading přivede letadlo <b>${aircraft.call}</b> k waypointu <b>${FIXES[fixIndex]}</b>?` : phase === 'finished' ? 'Uprav si obtížnost, nebo zkus stejnou kombinaci ještě jednou.' : 'Odhadni heading z letadla k waypointu. Nastav si podmínky a začni.';
+    $('task-title').textContent = active ? `${aircraft.call} → ${destinationName()}` : phase === 'finished' ? 'Další cvičení?' : 'Každý stupeň se počítá.';
+    $('task-copy').innerHTML = active ? review ? 'Porovnej oba směry. Pokračuj, až si odpověď projdeš.' : `Jaký heading přivede letadlo <b>${aircraft.call}</b> ${inSector() ? 'k výstupnímu bodu' : 'k waypointu'} <b>${destinationName()}</b>?` : phase === 'finished' ? 'Uprav si obtížnost, nebo zkus stejnou kombinaci ještě jednou.' : 'Odhadni heading z letadla k waypointu. Nastav si podmínky a začni.';
     $('answer-area').hidden = phase !== 'aim';
     $('heading-input').disabled = paused || phase !== 'aim';
     $('keypad').querySelectorAll('button').forEach(button => { button.disabled = paused || phase !== 'aim'; });
@@ -428,6 +986,7 @@
     if (matchMedia('(min-width: 781px)').matches && navigator.maxTouchPoints === 0) $('heading-input').focus({preventScroll: true});
   }
   function nextTarget() {
+    const previousTarget = target;
     target = M.pickHeading(activeConfig.step, target);
     radius = 211 + Math.random() * 43;
     fixIndex = (fixIndex + 1 + Math.floor(Math.random() * (FIXES.length - 1))) % FIXES.length;
@@ -439,6 +998,15 @@
     const positions = M.placeTargets(target, radius, activeConfig.randomPosition);
     aircraftPosition = positions.aircraft;
     waypointPosition = positions.waypoint;
+    sectorRoute = null;
+    if (activeConfig.scene === 'simcity') {
+      sectorRoute = SECTOR.pickRoute(activeConfig.step, previousTarget);
+      aircraftPosition = sectorRoute.aircraft;
+      waypointPosition = sectorRoute.waypoint;
+      target = sectorRoute.target; radius = sectorRoute.distance;
+      aircraft.heading = sectorRoute.inbound;
+    }
+    motionStopped = false;
     trackHistory = [];
     radarElapsed = 0;
     questionSeconds = 0;
@@ -460,16 +1028,21 @@
     nextTarget(); renderStats();
   }
   function updateRadarPosition(elapsed, allowUpdate) {
-    if (!activeConfig.moving) return;
+    if (!activeConfig.moving || motionStopped) return;
     radarElapsed += elapsed;
     const steps = Math.floor((radarElapsed + 1e-9) / RADAR_INTERVAL);
     if (!allowUpdate || steps === 0) return;
+    const advance = seconds => activeConfig.scene === 'simcity'
+      ? SECTOR.travel(aircraftPosition, aircraft.heading, aircraft.speed, seconds, activeConfig.motionSpeed)
+      : {position: M.move(aircraftPosition, aircraft.heading, aircraft.speed, seconds * activeConfig.motionSpeed, UNITS_PER_NM), stopped: false};
     // Retain the last three actual returns, even after a delayed timer callback.
     for (let step = Math.max(0, steps - 3); step < steps; step++) {
-      trackHistory.push(M.move(aircraftPosition, aircraft.heading, aircraft.speed, step * RADAR_INTERVAL, UNITS_PER_NM));
+      trackHistory.push(advance(step * RADAR_INTERVAL).position);
     }
     trackHistory = trackHistory.slice(-3);
-    aircraftPosition = M.move(aircraftPosition, aircraft.heading, aircraft.speed, steps * RADAR_INTERVAL, UNITS_PER_NM);
+    const moved = advance(steps * RADAR_INTERVAL);
+    aircraftPosition = moved.position;
+    motionStopped = moved.stopped;
     radarElapsed = Math.max(0, radarElapsed - steps * RADAR_INTERVAL);
     target = M.answerHeading(aircraftPosition, waypointPosition);
     radius = Math.hypot(waypointPosition.x - aircraftPosition.x, waypointPosition.y - aircraftPosition.y);
@@ -499,6 +1072,7 @@
     const currentTarget = activeConfig.moving ? M.answerHeading(aircraftPosition, waypointPosition) : target;
     latestResult = {...M.assess(answer, currentTarget, activeConfig.tolerance), seconds: questionSeconds};
     records.push(latestResult);
+    analytics.record(latestResult, activeConfig);
     phase = 'review';
     if (answer !== null) $('heading-input').value = M.format(answer);
     renderStats(); renderRadar(); renderControls();
@@ -548,7 +1122,7 @@
     showSession(completed);
   }
   function configDescription(cfg) {
-    return `${cfg.rose ? 'Růžice ' + cfg.rose + '° ' + (cfg.showDegrees ? 's čísly' : 'bez čísel') : 'Bez růžice'} · ${cfg.moving ? 'počáteční cíle' : 'cíle'} po ${cfg.step}° · tolerance ±${cfg.tolerance}° · ${cfg.mode === 'timed' ? 'test ' + cfg.duration + ' s' : 'volný trénink'}${cfg.moving ? ' · pohyb 2,5 s' : ''}${cfg.randomPosition ? ' · náhodná poloha' : ''}`;
+    return `${cfg.scene === 'simcity' ? 'Růžice SimCity · ' : ''}${cfg.rose ? 'Růžice ' + cfg.rose + '° ' + (cfg.showDegrees ? 's čísly' : 'bez čísel') : 'Bez růžice'} · ${cfg.moving ? 'počáteční cíle' : 'cíle'} po ${cfg.step}° · tolerance ±${cfg.tolerance}° · ${cfg.mode === 'timed' ? 'test ' + cfg.duration + ' s' : 'volný trénink'}${cfg.moving ? ' · pohyb ' + speedText(cfg.motionSpeed) + ', krok 2,5 s' : ''}${cfg.randomPosition && cfg.scene !== 'simcity' ? ' · náhodná poloha' : ''}`;
   }
   function showSession(session) {
     const summary = M.summarize(session.records);
@@ -577,22 +1151,31 @@
     if (isActive()) return;
     settings = validConfig({...settings, [key]: value});
     writeStorage(STORAGE_SETTINGS, settings);
+    if (key === 'scene' && settings.scene === 'classic') radius = 245;
     // Keep the ready-state example on the selected target grid as well.
     target = M.normalize(Math.round(target / settings.step) * settings.step);
     const positions = M.placeTargets(target, radius, settings.randomPosition);
     aircraftPosition = positions.aircraft;
     waypointPosition = positions.waypoint;
+    sectorRoute = null;
+    if (settings.scene === 'simcity') {
+      sectorRoute = SECTOR.pickRoute(settings.step);
+      aircraftPosition = sectorRoute.aircraft; waypointPosition = sectorRoute.waypoint;
+      target = sectorRoute.target; radius = sectorRoute.distance; aircraft.heading = sectorRoute.inbound;
+    }
+    motionStopped = false;
     trackHistory = [];
     radarElapsed = 0;
     renderSettings(); renderRadar();
   }
   document.querySelectorAll('[data-setting]').forEach(button => button.addEventListener('click', () => {
     const key = button.dataset.setting;
-    updateSettings(key, key === 'mode' ? button.dataset.value : Number(button.dataset.value));
+    updateSettings(key, ['mode', 'scene'].includes(key) ? button.dataset.value : Number(button.dataset.value));
   }));
   $('rose-numbers').addEventListener('change', event => updateSettings('showDegrees', event.target.checked));
   $('moving-aircraft').addEventListener('change', event => updateSettings('moving', event.target.checked));
   $('random-position').addEventListener('change', event => updateSettings('randomPosition', event.target.checked));
+  $('motion-speed').addEventListener('change', event => updateSettings('motionSpeed', Number(event.target.value)));
   $('tolerance').addEventListener('input', event => updateSettings('tolerance', Number(event.target.value)));
   $('duration').addEventListener('change', event => updateSettings('duration', Number(event.target.value)));
   $('heading-input').addEventListener('input', event => {
@@ -618,6 +1201,10 @@
   $('pause-button').addEventListener('click', () => setPaused(!paused));
   $('resume-button').addEventListener('click', () => setPaused(false));
   $('history-button').addEventListener('click', showHistory);
+  $('analytics-button').addEventListener('click', () => {
+    if (isActive() && !paused) setPaused(true);
+    analytics.open();
+  });
   $('help-button').addEventListener('click', () => {
     if (isActive() && !paused) setPaused(true);
     $('help-dialog').showModal();
@@ -647,7 +1234,11 @@
     if (document.hidden && phase === 'aim' && !paused) setPaused(true);
   });
   function updateUtc() { $('utc').textContent = new Date().toISOString().slice(11, 19); }
-  if (settings.randomPosition) {
+  if (settings.scene === 'simcity') {
+    sectorRoute = SECTOR.pickRoute(settings.step);
+    aircraftPosition = sectorRoute.aircraft; waypointPosition = sectorRoute.waypoint;
+    target = sectorRoute.target; radius = sectorRoute.distance; aircraft.heading = sectorRoute.inbound;
+  } else if (settings.randomPosition) {
     const positions = M.placeTargets(target, radius, true);
     aircraftPosition = positions.aircraft;
     waypointPosition = positions.waypoint;
